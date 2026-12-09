@@ -41,7 +41,7 @@ class ThemeTest < Minitest::Test
     build(SITE) do |out|
       home = File.read(File.join(out, 'index.html'))
       assert_includes home, 'https://www.cmu.edu/themes/custom/cmu_base/dist/assets/all.css'
-      assert_includes home, 'https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/css/cmu-cms.css'
+      assert_includes home, 'https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.1/css/cmu-cms.css'
       assert_includes home, "Andrew Carnegie&#39;s Project"
       assert_includes home, 'href="/getting-started.html"', 'links between Markdown files become page links'
       assert_includes home, '<a class="Header__mega-link" href="/" aria-current="page"><span class="menu-no-wrap">Home</span></a>',

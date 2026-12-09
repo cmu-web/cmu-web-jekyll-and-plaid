@@ -154,7 +154,7 @@ column heading above its value.
 | `cmu.footer.email_subject` | The subject of the message the Contact Us link starts | None |
 | `cmu.nav` | The pages in the navigation, in order | Every page with a title |
 | `cmu.parent` | The office your site belongs to, first in the breadcrumbs | None |
-| `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0` |
+| `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0-rc.1` |
 | `cmu.kit_url` | A folder to load the kit's `css/` and `js/` from instead | None |
 | `cmu.preview` | The link preview image | `images/preview.jpg`, if there is one |
 | `cmu.preview_alt` | The preview image's alt text | "Your Site's home page." |
