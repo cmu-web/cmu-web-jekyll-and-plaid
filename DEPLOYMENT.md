@@ -2,15 +2,15 @@
 
 ## Release Files
 
-Each version tag (e.g., `0.2.9`) has a GitHub release with:
+Each version tag (e.g., `1.0.0`) has a GitHub release with:
 
 | File          | What                                                                     |
 | ------------- | ------------------------------------------------------------------------ |
-| `site.tar.gz` | The docs site, built for `/jekyll-and-plaid/0/`, in one top-level folder |
+| `site.tar.gz` | The docs site, built for `/jekyll-and-plaid/1/`, in one top-level folder |
 
 The same tag publishes the theme as a gem, `cmu-web-jekyll-and-plaid`, at the
 tag's version, and sites can pin the theme to it (e.g.,
-`remote_theme: cmu-web/cmu-web-jekyll-and-plaid@0.2.9`).
+`remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0`).
 
 ## Install
 
@@ -28,5 +28,7 @@ pages, full-width layouts and the settings.
 ### Serve the Docs Site
 
 `site.tar.gz` is static. Unpack it and serve its folder at
-`/jekyll-and-plaid/0/`, the address it was built for; a server that pins the
-file changes only when it moves to a new tag.
+`/jekyll-and-plaid/1/`, the address it was built for; a server that pins the
+file changes only when it moves to a new tag. Line 0's releases are
+built for `/jekyll-and-plaid/0/`; `/jekyll-and-plaid/` redirects to the
+current line.

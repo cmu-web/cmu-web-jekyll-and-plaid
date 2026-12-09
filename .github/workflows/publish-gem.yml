@@ -5,7 +5,7 @@ name: Publish Gem
 # publishing), so there's no API key to store.
 on:
   push:
-    branches: [0.x]
+    branches: [1.x]
     tags: ["[0-9]*"]
   pull_request:
   workflow_dispatch:

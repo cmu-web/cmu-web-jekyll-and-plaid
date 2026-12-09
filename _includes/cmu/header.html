@@ -1,25 +1,27 @@
-  <header>
-    <div class="roof {{ roof }}">
-      <div>
-        <a class="wordmark" href="https://www.cmu.edu/">Carnegie Mellon University</a>
-        <button type="button" aria-label="toggle menu" aria-pressed="false" class="menu-btn" href="#nav"><b>&#8212;</b><b>&#8212;</b><b>&#8212;</b></button>
+    <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
+    <header class="Header Header--college">
+      <div class="Header__primary">
+        <div class="Header__logo-wrapper">
+          <a class="Header__logo" href="https://www.cmu.edu/" aria-label="Carnegie Mellon University">{%- include cmu/logo-header.html -%}</a>
+        </div>
+        <div class="Header__college-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></div>
+        <div id="main-menu-nav" class="contents">
+          <button class="Header__menu-toggle" aria-label="Toggle menu" aria-expanded="false"></button>
+          <nav class="Header__menu" aria-label="Main navigation">
+            <ul class="Header__nav">
+              {%- comment %} Home, then the pages {% endcomment %}
+              <li class="menu-item{% if home %} menu-item--active-trail{% endif %}">
+                <a class="Header__mega-link" href="{{ '/' | relative_url }}"{% if home %} aria-current="page"{% endif %}><span class="menu-no-wrap">{{ homelabel }}</span></a>
+              </li>
+              {%- for p in navpages %}{% unless p.nav_secondary or p.nav_parent %}
+              {%- assign current = false %}{% if p.url == page.url %}{% assign current = true %}{% endif %}
+              {%- assign trail = current %}{% if navparent and p.url == navparent.url %}{% assign trail = true %}{% endif %}
+              <li class="menu-item{% if trail %} menu-item--active-trail{% endif %}">
+                <a class="Header__mega-link" href="{{ p.url | relative_url }}"{% if current %} aria-current="page"{% endif %}><span class="menu-no-wrap">{{ p.nav_title | default: p.title }}</span></a>
+              </li>
+              {%- endunless %}{% endfor %}
+            </ul>
+          </nav>
+        </div>
       </div>
-    </div>
-    <div id="sitename">
-      {%- if cmu.logo %}<div>{% endif %}
-      <span class="sitetitle"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></span>
-      {%- if site.description %}
-      <h2>{% if parent.url %}<a href="{{ parent.url }}">{{ site.description }}</a>{% else %}{{ site.description }}{% endif %}</h2>
-      {%- endif %}
-      {%- comment %} The template's logo: a linked image right after the name's div, with
-          no space between them. A logo that only goes home repeats the name's link, so
-          screen readers and the keyboard skip it {% endcomment %}
-      {%- if cmu.logo %}</div>
-      {%- if cmu.logo_url -%}
-      <a href="{{ cmu.logo_url }}"><img src="{{ cmu.logo | relative_url }}" alt="{{ cmu.logo_alt | escape }}"></a>
-      {%- else -%}
-      <a href="{{ '/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ cmu.logo | relative_url }}" alt=""></a>
-      {%- endif %}
-      {%- endif %}
-    </div>
-  </header>
+    </header>

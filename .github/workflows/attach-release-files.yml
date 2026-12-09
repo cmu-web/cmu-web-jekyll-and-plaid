@@ -24,15 +24,15 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
           working-directory: docs
-      # The docs use the theme through remote_theme, at 0.x in their config;
+      # The docs use the theme through remote_theme, at 1.x in their config;
       # the released site uses the theme as it is at this tag
       - working-directory: docs
         run: |
           echo "remote_theme: cmu-web/cmu-web-jekyll-and-plaid@$GITHUB_REF_NAME" > _release.yml
       # The site is served under the theme's folder and its template line's
-      # number (/jekyll-and-plaid/0/ for this line), not under the
+      # number (/jekyll-and-plaid/1/ for this line), not under the
       # repository's name as on GitHub Pages.
-      - run: bundle exec jekyll build --config _config.yml,_release.yml --baseurl /jekyll-and-plaid/0
+      - run: bundle exec jekyll build --config _config.yml,_release.yml --baseurl /jekyll-and-plaid/1
         working-directory: docs
         env:
           JEKYLL_ENV: production

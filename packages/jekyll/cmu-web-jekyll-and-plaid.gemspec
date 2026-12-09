@@ -2,11 +2,11 @@
 
 Gem::Specification.new do |spec|
   spec.name = 'cmu-web-jekyll-and-plaid'
-  # rake version writes the release tag here
-  spec.version = File.file?('VERSION') ? File.read('VERSION').strip : '0.0.0'
+  # rake assets writes the line's latest release tag here, or 1.0.0 before its first
+  spec.version = File.file?('VERSION') ? File.read('VERSION').strip : '1.0.0'
   spec.authors = ['CMU Web']
   spec.summary = 'A Jekyll theme in Carnegie Mellon style'
-  spec.description = "Jekyll & Plaid builds sites with Carnegie Mellon's web template and the Carnegie Mellon Web Kilt: Markdown docs pages and full-width home pages that look like cmu.edu."
+  spec.description = "Jekyll & Plaid builds sites with Carnegie Mellon's web template (cmu_base) and the Carnegie Mellon Web Kilt: Markdown docs pages and full-width home pages that look like cmu.edu."
   spec.homepage = 'https://themes.andrew.cmu.edu/jekyll-and-plaid/'
   spec.license = 'BSD-3-Clause'
   spec.required_ruby_version = '>= 3.2'

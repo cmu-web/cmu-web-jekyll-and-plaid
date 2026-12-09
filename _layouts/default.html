@@ -1,48 +1,62 @@
 {%- comment -%}
-  Jekyll & Plaid: Markdown on GitHub Pages, in Carnegie Mellon's web template
-  with the Carnegie Mellon Web Kilt. Settings, all optional, in _config.yml:
-    title        the site's name, in the header and footer
-    description  a line under the name
-    cmu.roof     red (default), gray or white
-    cmu.kit      the Web Kilt release to load (default 0.8.30, the one the theme is tested with)
-    cmu.parent   the office or site this one belongs to (title and url): first in
-                 the breadcrumbs, and the description links to it
-    cmu.nav      the pages in the navigation, in order, by file name; without
-                 it, every page with a title, by nav_order in its front matter
-                 (a page with nav_secondary: true goes in the menu only, after the tabs;
-                 nav_title gives a page's tab a label of its own)
-    cmu.footer   office (defaults to title), address (a list of lines),
-                 phone, email (a Contact Us link) and links (title and url)
-    cmu.github_link  false leaves out the menu's link to the site's GitHub repository
-    cmu.nav_links  other sites to list after the pages in the navigation (title and url;
-                 tab: true makes one a tab after the pages instead of a menu-only link)
+  Jekyll & Plaid: Markdown on GitHub Pages, in Carnegie Mellon's web template (cmu_base) with
+  the Carnegie Mellon Web Kilt. Settings, all optional, in _config.yml:
+    title        the site's name, in the header, the side navigation and the footer
+    description  the meta description of pages without their own
+    cmu.kit      the Web Kilt release to load (default 1.0.0, the one the theme is tested with)
+    cmu.kit_url  a folder to load the kit's css/ and js/ from instead of jsDelivr, such as a
+                 local copy of the kit while you work on it (no slash at the end)
+    cmu.parent   the office or site this one belongs to (title and url): first in the
+                 breadcrumbs, and linked in the footer
+    cmu.nav      the pages in the navigation, in order, by file name; without it, every page
+                 with a title, by nav_order in its front matter (nav_secondary: true leaves a
+                 page out of the header and lists it last in the side navigation; nav_title
+                 gives a page a label of its own; nav_parent lists a page under another in the
+                 side navigation; nav_exclude: true leaves it out)
+    cmu.footer   office (defaults to title), address (a list of lines), phone, email (a
+                 Contact Us link), email_subject (its subject line) and links (title and url),
+                 in the footer's PreFooter after Home and the pages
     cmu.preview  the link preview image (default images/preview.jpg, when the site has one)
     cmu.preview_alt  its alt text (default "<title>'s home page.")
-    cmu.logo     a logo to the right of the name (below it on phones); cmu.logo_url is where
-                 it goes (default the home page, which screen readers skip as a repeat of
-                 the name's link) and cmu.logo_alt its alt text
-    cmu.menu_open  true lets the template open the menu by itself on a wide screen,
-                 on a page in a submenu or menu-only; by default it starts closed
-  Markdown's ## headings get the template's rule-top line, as section headings do in the
-  Web Kilt. Each page's description, or the site's, becomes its meta description. For a page with
+    cmu.google_tag  a Google tag ID to load on every page
+  The header's navigation starts with Home (the home page's nav_title, if it has one). A
+  page's first heading becomes its h1 at the top of the page, over the breadcrumbs; each
+  page's description, or the site's, becomes its meta description. For a page with
   full-width sections, use the sections layout.
 {%- endcomment -%}
 {%- include cmu/settings.html -%}
+{%- assign heading = nil -%}
+{%- assign body = content | strip -%}
+{%- assign start = body | slice: 0, 3 -%}
+{%- if start == "<h1" -%}
+  {%- assign heading = body | split: "</h1>" | first | append: "</h1>" -%}
+  {%- assign body = body | remove_first: heading -%}
+{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'en' }}">
 {% include cmu/head.html -%}
-<body class="no-js"{% unless site.cmu.menu_open %} data-cmu-menu="closed"{% endunless %}>
-<div id="container">
+  <body class="page-node-type-tertiary">
 {% include cmu/header.html %}
-  <main id="content">
-{%- include cmu/breadcrumbs.html %}
-    <div class="content wide"><div>
-{{ content | replace: "<table>", '<table class="alternate cmu-full">' | replace: "<h2 id=", '<h2 class="rule-top" id=' }}
-    </div></div>
-  </main>
+    <main id="main-content">
+      <section class="ContentSidebar">
+        <div class="ContentSidebar__header flush">
+          {% if heading %}{{ heading }}{% else %}<h1>{{ page.title }}</h1>{% endif %}
+          {%- include cmu/breadcrumbs.html %}
+        </div>
+        <div class="ContentSidebar__subnav flush">
+{% include cmu/subnav.html %}
+        </div>
+        <div class="ContentSidebar__content flush">
+          <div class="paragraph paragraph--type--p-wysiwyg Section Section--centered-left Section--white">
+            <div class="Common flush">
+{{ body | replace: "<table>", '<div class="Table__stack"><table>' | replace: "</table>", "</table></div>" }}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
 {% include cmu/footer.html -%}
-</div>
 {% include cmu/scripts.html -%}
-</body>
+  </body>
 </html>

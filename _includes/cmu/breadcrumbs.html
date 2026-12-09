@@ -1,10 +1,13 @@
-    {%- unless home %}
-    <div class="breadcrumbs">
-      {%- if parent.url %}
-      <a href="{{ parent.url }}">{{ parent.title }}</a>&nbsp;&rsaquo;&nbsp;
-      {%- endif -%}
-      <a href="{{ '/' | relative_url }}">{{ site.title }}</a>&nbsp;&rsaquo;&nbsp;
-      {%- if navparent %}<a href="{{ navparent.url | relative_url }}">{{ navparent.title }}</a>&nbsp;&rsaquo;&nbsp;{% endif -%}
-      {{ page.title }}
-    </div>
-    {%- endunless %}
+{%- comment -%}
+  The way back up, from the site's home page to this one. The layouts write it; a page in
+  the sections layout can include it itself, such as right after a hero.
+{%- endcomment -%}
+{%- include cmu/settings.html -%}
+{%- unless home %}
+<nav class="Breadcrumbs" aria-label="Breadcrumbs">
+  {%- if parent.url %}<a href="{{ parent.url }}">{{ parent.title }}</a> / {% endif -%}
+  <a href="{{ '/' | relative_url }}">{% if parent.url %}{{ site.title }}{% else %}{{ homelabel }}{% endif %}</a> /
+  {%- if navparent %} <a href="{{ navparent.url | relative_url }}">{{ navparent.title }}</a> /{% endif %}
+  <a aria-current="page">{{ page.title }}</a>
+</nav>
+{%- endunless %}

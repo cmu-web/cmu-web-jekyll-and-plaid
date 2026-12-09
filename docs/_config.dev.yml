@@ -1,0 +1,8 @@
+# Preview the docs with the theme in this checkout (copied into docs/) and
+# the kit's line 1 checkout served on port 3101, as DEVELOPMENT.md describes:
+#   bundle exec jekyll serve --config _config.yml,_config.dev.yml --port 4101
+remote_theme: false
+baseurl: /jekyll-and-plaid/1
+cmu:
+  kit_url: http://127.0.0.1:3101
+  google_tag: false

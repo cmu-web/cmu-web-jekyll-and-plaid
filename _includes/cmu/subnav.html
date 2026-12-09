@@ -1,0 +1,37 @@
+{%- comment -%}
+  The side navigation: the site's pages, then the ones marked nav_secondary, each with the
+  pages that name it as nav_parent under it. The heading links to the home page.
+{%- endcomment -%}
+          <nav class="Subnav" aria-labelledby="subnav-heading">
+            <h2 class="Subnav__heading" id="subnav-heading">
+              <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+              <button class="Subnav__subtoggle" aria-label="Toggle navigation" aria-expanded="false"></button>
+            </h2>
+            <div class="Subnav__menu">
+              <ul>
+                {%- assign main = navpages | where_exp: "p", "p.nav_secondary != true" -%}
+                {%- assign more = navpages | where_exp: "p", "p.nav_secondary == true" -%}
+                {%- assign subpages = main | concat: more -%}
+                {%- for p in subpages %}{% unless p.nav_parent %}
+                {%- assign children = site.html_pages | where: "nav_parent", p.path | where_exp: "c", "c.nav_exclude != true" -%}
+                {%- assign open = false %}{% if p.url == page.url or navparent.url == p.url %}{% assign open = true %}{% endif %}
+                <li>
+                  <span><a class="link-underline-swipe" href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.nav_title | default: p.title }}</a></span>
+                  {%- if children.size > 0 %}
+                  <button class="Subnav__subtoggle" aria-label="Toggle submenu" aria-expanded="{{ open }}"></button>
+                  <div class="Subnav__nested">
+                    <ul>
+                      {%- assign ordered = children | where_exp: "c", "c.nav_order" | sort: "nav_order" -%}
+                      {%- assign rest = children | where_exp: "c", "c.nav_order == nil" | sort: "title" -%}
+                      {%- assign children = ordered | concat: rest -%}
+                      {%- for c in children %}
+                      <li><a class="link-underline-swipe" href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}><span class="link">{{ c.nav_title | default: c.title }}</span></a></li>
+                      {%- endfor %}
+                    </ul>
+                  </div>
+                  {%- endif %}
+                </li>
+                {%- endunless %}{% endfor %}
+              </ul>
+            </div>
+          </nav>

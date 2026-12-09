@@ -1,43 +1,58 @@
-  <footer class="grid column3 invert">
-    <div>
-      <p>{{ office }}<br>{{ address | join: "<br>" }}{% if footer.phone %}<br>{{ footer.phone }}{% endif %}{% if footer.email %}<br><a href="mailto:{{ footer.email }}">Contact Us</a>{% endif %}</p>
-      <ul>{% for l in footer.links %}<li><a href="{{ l.url }}">{{ l.title }}</a></li>{% endfor %}<li><a href="https://www.cmu.edu/legal/">Legal Info</a></li><li><a href="https://www.cmu.edu/">www.cmu.edu</a></li></ul>
-      <ul><li>&copy; {{ site.time | date: "%Y" }} Carnegie Mellon University</li></ul>
-    </div>
-    <div></div>
-    <div>
-      <nav id="nav">
+    <footer class="Footer">
+      {%- comment %} The site's own PreFooter: its office, contact information and links {% endcomment %}
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">{{ office }}</h3>
+                {%- if parent.url %}
+                <p><a class="link-underline{% if parent.url contains '://' %} external{% endif %}" href="{{ parent.url }}">{{ parent.title }}</a></p>
+                {%- endif %}
+                {%- if footer.email %}
+                {%- comment %} Add the subject line, if set, URL-encoded with %20 for spaces {% endcomment %}
+                {%- assign subject = "" %}{% if footer.email_subject %}{% assign subject = footer.email_subject | url_encode | replace: "+", "%20" | prepend: "?subject=" %}{% endif %}
+                <p><a class="link-underline" href="mailto:{{ footer.email }}{{ subject }}">Contact Us</a></p>
+                {%- endif %}
+                {%- if footer.address or footer.phone %}
+                <p>{{ footer.address | join: "<br>" }}{% if footer.address and footer.phone %}<br>{% endif %}{{ footer.phone }}</p>
+                {%- endif %}
+              </div>
+              {%- comment %} Home, the site's main pages, then the footer's links; a link to another site gets the kit's external mark {% endcomment %}
+              <ul class="Router">
+                <li><a href="{{ '/' | relative_url }}">{{ homelabel }}</a></li>
+                {%- for p in navpages %}{% unless p.nav_secondary or p.nav_parent %}
+                <li><a href="{{ p.url | relative_url }}">{{ p.nav_title | default: p.title }}</a></li>
+                {%- endunless %}{% endfor %}
+                {%- for l in footer.links %}
+                <li><a{% if l.url contains '://' %} class="external"{% endif %} href="{{ l.url }}">{{ l.title }}</a></li>
+                {%- endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      {%- comment %} The university's short footer: CMU's logo, address and phone, Back to top and the legal row {% endcomment %}
+      <div class="Footer__main">
+        <div class="Footer__brand">
+          <div class="Footer__brand-main">
+            <a href="https://www.cmu.edu/" class="Footer__logo" aria-label="Carnegie Mellon University">{%- include cmu/logo-footer.html -%}</a>
+            <div class="region region-footer-blocks">
+              <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item">
+                <p>5000 Forbes Avenue <br>Pittsburgh, PA 15213 <br><a href="tel:4122682000">(412) 268-2000</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+      </div>
+      <div class="Footer__legal">
+        <div class="Footer__copyright"><p>Copyright &copy; {{ site.time | date: "%Y" }} Carnegie Mellon University</p></div>
         <ul>
-          {%- comment %} Tabs: the pages, then nav_links marked tab {% endcomment %}
-          {%- for p in navpages %}{% unless p.nav_secondary %}
-          {%- if p.url == page.url %}
-          <li class="active"><a href="{{ p.url | relative_url }}" aria-current="page">{{ p.nav_title | default: p.title }}</a></li>
-          {%- elsif navparent and p.url == navparent.url %}
-          <li class="active"><a href="{{ p.url | relative_url }}">{{ p.nav_title | default: p.title }}</a></li>
-          {%- else %}
-          <li><a href="{{ p.url | relative_url }}">{{ p.nav_title | default: p.title }}</a></li>
-          {%- endif %}
-          {%- endunless %}{% endfor %}
-          {%- for l in cmu.nav_links %}{% if l.tab %}
-          <li><a class="external" href="{{ l.url }}">{{ l.title }}</a></li>
-          {%- endif %}{% endfor %}
-          {%- comment %} Menu only: pages marked nav_secondary, then the other nav_links {% endcomment %}
-          {%- for p in navpages %}{% if p.nav_secondary %}
-          {%- if p.url == page.url %}
-          <li class="secondary active"><a href="{{ p.url | relative_url }}" aria-current="page">{{ p.nav_title | default: p.title }}</a></li>
-          {%- elsif navparent and p.url == navparent.url %}
-          <li class="secondary active"><a href="{{ p.url | relative_url }}">{{ p.nav_title | default: p.title }}</a></li>
-          {%- else %}
-          <li class="secondary"><a href="{{ p.url | relative_url }}">{{ p.nav_title | default: p.title }}</a></li>
-          {%- endif %}
-          {%- endif %}{% endfor %}
-          {%- for l in cmu.nav_links %}{% unless l.tab %}
-          <li class="secondary"><a class="external" href="{{ l.url }}">{{ l.title }}</a></li>
-          {%- endunless %}{% endfor %}
-          {%- if site.github.repository_url and cmu.github_link != false %}
-          <li class="secondary"><a class="external" href="{{ site.github.repository_url }}">{{ site.title }} on GitHub</a></li>
-          {%- endif %}
+          <li class="menu-item"><a href="https://www.cmu.edu/directory-contact/a-z-index" class="menu-item link-underline">Site A-Z</a></li>
+          <li class="menu-item"><a href="https://www.cmu.edu/title-ix/" class="menu-item link-underline">Title IX</a></li>
+          <li class="menu-item"><a href="https://www.cmu.edu/legal/privacy-notice" class="menu-item link-underline">Privacy</a></li>
+          <li class="menu-item"><a href="https://www.cmu.edu/legal" class="menu-item link-underline">Legal</a></li>
         </ul>
-      </nav>
-    </div>
-  </footer>
+      </div>
+    </footer>

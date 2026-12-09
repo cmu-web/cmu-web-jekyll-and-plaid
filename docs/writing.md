@@ -6,6 +6,7 @@ nav_order: 1
 
 Write ordinary Markdown. These are the pieces that change on the way to the
 page.
+{: .text-intro}
 
 ## Which Files Become Pages
 
@@ -26,12 +27,31 @@ exclude: [CONTRIBUTING.md, tools/]
 
 To leave out a single page, give it `published: false` in its front matter.
 
+## The Top of a Page
+
+A page's first `#` heading is its title, at the top of the page in large
+type, with the breadcrumbs under it: Home, then the page. The first
+paragraph under it can be a lead, the template's larger intro text. Put
+`{: .text-intro}` on the line right after it:
+
+```markdown
+# Race Rules
+
+Every buggy passes inspection before its first heat.
+{: .text-intro}
+```
+
 ## Navigation
 
-Every page with a title appears in the site's navigation, in the header and
-the menu. To order them, give a page `nav_order` in its front matter; to build
-a page without listing it, such as one you link to from another page, give it
-`nav_exclude: true`.
+The header lists your site's pages after Home, which links to the home page
+and is marked as the current page there. The side navigation lists the same
+pages under your site's name: at the right of every page, and on phones,
+folded up under the page's title, above the content. The footer lists them
+too, after Home.
+
+Every page with a title appears in both. To order them, give a page
+`nav_order` in its front matter; to build a page without listing it, such
+as one you link to from another page, give it `nav_exclude: true`.
 
 ```yaml
 ---
@@ -39,8 +59,9 @@ nav_order: 2
 ---
 ```
 
-To keep a page out of the tabs, give it `nav_secondary: true`. It appears in
-the menu after them:
+The header has room for four or five pages after Home. To keep a page out of
+the header and the footer, give it `nav_secondary: true`. It appears in the
+side navigation after the others:
 
 ```yaml
 ---
@@ -49,27 +70,28 @@ nav_secondary: true
 ---
 ```
 
-To give a page's tab a shorter label than its title, give it `nav_title`.
-The tab and the menu show the label; the page's heading, breadcrumbs and
-browser title keep the title:
+To give a page a shorter label than its title in the header and the side
+navigation, give it `nav_title`. The page's heading, breadcrumbs and browser
+title keep the title. On the home page, `nav_title` renames Home; a
+`README.md` with front matter also takes `permalink: /` to stay the home page:
 
 ```yaml
 ---
-title: A Serving Suggestion
-nav_title: Configure
+title: Heats and Roll Times
+nav_title: Heats
 ---
 ```
 
 To put a page under another, such as a page that a catalog or an index
-links to, give it `nav_parent` with that page's file name. The breadcrumbs go
-through the parent, and the parent's tab stays marked on the page. Pair it
-with `nav_exclude` to keep the page out of the tabs:
+links to, give it `nav_parent` with that page's file name. The side
+navigation lists it under the parent, the breadcrumbs go through the
+parent, and the header marks the parent's item on the page. Add
+`nav_exclude` to leave it out of the side navigation too:
 
 ```yaml
 ---
-title: Letters
-nav_parent: catalog.html
-nav_exclude: true
+title: Buggy Inspection
+nav_parent: rules.md
 ---
 ```
 
@@ -81,40 +103,9 @@ cmu:
   nav: [writing.md, setup.md, faq.md]
 ```
 
-To list other sites after your pages, such as a channel or a related site,
-add them as `nav_links`. They appear as external links, above the link to
-your repository:
-
-```yaml
-cmu:
-  nav_links:
-    - title: Your Office on YouTube
-      url: https://www.youtube.com/@your-office
-```
-
-To make one a tab, after your pages, give it `tab: true`. Use it for a part of
-your site that lives somewhere else, such as a form on another server, and
-keep links to other people's sites in the menu:
-
-```yaml
-cmu:
-  nav_links:
-    - title: Request Equipment
-      url: https://forms.example.edu/equipment
-      tab: true
-```
-
-The menu ends with a link to your site's GitHub repository. To leave it out,
-such as when the site's pages link to their own repositories, set
-`github_link` to `false`:
-
-```yaml
-cmu:
-  github_link: false
-```
-
 If your site belongs to a larger office, name it as the `parent`. It comes
-first in the breadcrumbs, and the line under your site's name links to it:
+first in the breadcrumbs, and the footer links to it under your office's
+name, with the Web Kilt's mark for a link to another site:
 
 ```yaml
 cmu:
@@ -125,44 +116,49 @@ cmu:
 
 ## Footer
 
-The footer starts with your office's name and Carnegie Mellon's address. Set
-your own in `_config.yml`; every line is optional:
+The footer starts with your office's own section, on black: its name, a
+Contact Us link, its address and phone, then Home and your pages. Under it
+is the university's footer, with Carnegie Mellon's address, Back to top and
+the university's legal links. Set your office's details in `_config.yml`;
+every line is optional:
 
 ```yaml
 cmu:
   footer:
     office: Your Office
-    address: [Carnegie Mellon University, 5000 Forbes Avenue, Pittsburgh, PA 15213]
+    address: ["Hunt Library, Room 300", 4909 Frew Street, "Pittsburgh, PA 15213"]
     phone: 412-268-0000
     email: your-office@andrew.cmu.edu
+    email_subject: Spring Carnival Sweepstakes Question
     links:
       - title: Your Office's Main Site
         url: https://www.cmu.edu/your-office/
 ```
 
-The email becomes a Contact Us link, and the links join Legal Info and
-www.cmu.edu.
+The email becomes a Contact Us link; `email_subject` fills in the subject of
+the message it starts. The links follow your pages; a link to another site
+gets the Web Kilt's mark for one. Keep the footer to Home and six links or
+fewer.
 
 ## Tables
 
-Tables are striped and fill the page's width.
+Tables fill the page's width, with a black rule under the header row and
+striped rows. On a narrow screen, each row becomes a card, with each cell's
+column heading above its value.
 
-| Setting       | What It Does                             | Default    |
-| ------------- | ---------------------------------------- | ---------- |
-| `title`       | Your site's name, in the header and footer | Required |
-| `description` | A line under the name                    | None       |
-| `cmu.roof`    | The strip across the top: `red`, `gray` or `white` | `red` |
-| `cmu.footer`  | The footer's office, address, phone, email and links | `title` and CMU's address |
-| `cmu.nav`     | The pages in the navigation, in order    | Every page with a title |
-| `cmu.nav_links` | Other sites, after the pages in the navigation | None |
-| `cmu.parent`  | The office your site belongs to, first in the breadcrumbs | None |
-| `cmu.kit`     | The [Web Kilt](https://webkilt.andrew.cmu.edu/) release to load | `0.8.30` |
+| Setting | What It Does | Default |
+| --- | --- | --- |
+| `title` | Your site's name, in the header, the side navigation and the footer | Required |
+| `description` | What search engines and link previews show for pages without their own | None |
+| `cmu.footer` | Your office's name, address, phone, email and links, in the footer | `title` |
+| `cmu.footer.email_subject` | The subject of the message the Contact Us link starts | None |
+| `cmu.nav` | The pages in the navigation, in order | Every page with a title |
+| `cmu.parent` | The office your site belongs to, first in the breadcrumbs | None |
+| `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0` |
+| `cmu.kit_url` | A folder to load the kit's `css/` and `js/` from instead | None |
 | `cmu.preview` | The link preview image | `images/preview.jpg`, if there is one |
 | `cmu.preview_alt` | The preview image's alt text | "Your Site's home page." |
-| `cmu.logo` | A logo to the right of the name, below it on phones | None |
-| `cmu.logo_url` | Where the logo goes | The home page |
-| `cmu.logo_alt` | The logo's alt text, for a `logo_url` | None |
-| `cmu.menu_open` | `true` lets the menu open by itself on a wide screen, on a page that is only in the menu | `false`: the menu starts closed |
+| `cmu.google_tag` | A Google tag to load on every page | None |
 
 ## Code
 
@@ -192,53 +188,103 @@ GitHub's alert syntax becomes a labeled callout:
 > [!CAUTION]
 > Don't put passwords or keys in your docs.
 
-Any other block quote becomes a plain note.
+Any other block quote stays a quote, with the template's red quote mark. Put the speaker in a `<cite>` on the quote's last line:
 
-> This is a note: a quiet aside among the other content.
+> Hit the hill hard and the pushers will do the rest.
+> <cite><strong>Andrew Carnegie</strong><br>Driver, Buggy Team</cite>
+
+## Calls to Action
+
+A call to action leads to the next step on your site, at the end of the
+section it follows: the template's red tile with a white arrow. Put the
+`Button` class right after the link and the row's classes on the next line:
+
+[See the Example Page](example.html){: .Button}
+{: .Buttons .Buttons--alt}
+
+```markdown
+[See the Heats](heats.html){: .Button}
+{: .Buttons .Buttons--alt}
+```
+
+In an HTML page, the same call to action is a `Button` in a
+`Buttons Buttons--alt` row:
+
+```html
+<div class="Buttons Buttons--alt"><a class="Button" href="heats.html">See the Heats</a></div>
+```
+
+Start its words with a verb, in Title Case. A call to action goes to a page
+on your site or to one of your site's own forms, even when the form is on
+another service, such as a sign-up form. A link to any other site stays an
+ordinary link in a sentence, with the Web Kilt's `external` class:
+
+```markdown
+Teams follow the [race rules](https://example.edu/rules){: .external}.
+```
+
+## Section Breaks
+
+A line of three hyphens draws the template's red divider. Use it between
+parts of a long page that look alike, not after every section:
+
+```markdown
+---
+```
 
 ## Full-Width Pages
 
-Markdown pages go in one column. For a page with full-width sections, such
-as a home page with a hero, full-width sections and cards, or a page with a sidebar,
-use the `sections` layout and write the page in HTML with the template's
-sections and the kit's components. It keeps your site's header, navigation
-and footer:
+Markdown pages have the side navigation at the right. For a page with
+full-width sections, such as a home page with a hero, sections on gray and a
+call-to-action panel, use the `sections` layout and write the page in HTML
+with the template's sections and the kit's components. It keeps your site's
+header, navigation and footer:
 
 ```html
 ---
 layout: sections
-title: Borrow a Camera
-description: Reserve a camera in about a minute.
+title: Spring Carnival Sweepstakes
+description: Heats, teams and roll times for this year's races.
 ---
-<div class="content">
-  <div>
-    <h1>Borrow a Camera</h1>
-    <p class="cmu-lead">Reserve one in about a minute.</p>
+<section class="Hero theme-dark">
+  <div class="Hero__wrapper">
+    <div class="Hero__background"><img src="images/hill-1.jpg" alt="Buggies at the Hill 1 start."></div>
+    <div class="Hero__main-content Common flush">
+      <h1>Spring Carnival Sweepstakes</h1>
+    </div>
   </div>
-</div>
+</section>
+{% raw %}{% include cmu/breadcrumbs.html %}{% endraw %}
+<section class="Section">
+  <div class="Section__header flush"><h2>Register a Team</h2></div>
+  <div class="Section__main flush">
+    <div class="Common flush"><p>Any student organization can enter a team.</p></div>
+  </div>
+</section>
 ```
 
-The [example page](example.html) shows a few sections together. In the
-front matter, `breadcrumbs: false` leaves the breadcrumbs off, and
-`carousel: true` loads the template's slideshow script for a
-`js-flickityCustom` section. On any page, a `description` becomes what
-search engines and link previews show.
+The breadcrumbs go first on the page. On a page with a hero, include
+`cmu/breadcrumbs.html` right after the hero to put them there instead, as
+above; `breadcrumbs: false` in the front matter leaves them off. The
+template's script runs carousels and folded sections on every page. On any
+page, a `description` becomes what search engines and link previews show.
+The [example page](example.html) shows a few sections together.
 
 ## Link Previews
 
 When someone shares a page in Slack, Teams or a social post, the preview
 shows the page's title, its `description` (or the site's) and a picture.
 The theme writes the tags for you. For the picture, take a screenshot of the
-top of your home page at 1200 × 630 pixels, roof and all, and save it as
+top of your home page at 1200 × 630 pixels, header and all, and save it as
 `images/preview.jpg`; the theme finds it there. Describe it in
 `_config.yml`:
 
 ```yaml
 cmu:
-  preview_alt: "Your Office's home page: how to borrow a camera, beside a photo of the desk."
+  preview_alt: "Spring Carnival Sweepstakes' home page: this year's heats, beside a photo of the Hill 1 start."
 ```
 
-The Web Kilt's [Link Previews](https://webkilt.andrew.cmu.edu/0/previews.html)
+The Web Kilt's [Link Previews](https://webkilt.andrew.cmu.edu/1/previews.html){: .external}
 page covers the picture in more detail. A page that's dated and has an
 `author` in its front matter is shared as an article.
 
@@ -253,3 +299,28 @@ cmu:
 ```
 
 Without it, the theme loads no analytics.
+
+## What's Different From Release Line 0
+
+Release line 1 of the theme is built on CMU's new web template, the one
+the university's Drupal sites use. Line 0 stays on the previous template.
+Line 1 is a new layout, not a restyling of line 0. These are the
+differences:
+
+| Line 0 | Line 1 |
+| --- | --- |
+| `cmu.roof` sets the strip across the top | The template has one header, black with CMU's red logo; there's no setting |
+| `description` shows under the site's name | The template's header has no subtitle; `description` is the meta description only |
+| `cmu.logo`, `cmu.logo_url` and `cmu.logo_alt` add a unit logo | CMU's logo is the only one in the header |
+| `cmu.menu_open` opens the menu on a wide screen | The header lists every page on a wide screen |
+| `nav_secondary` puts a page in the menu only | It keeps a page out of the header and the footer; the side navigation lists it last |
+| `nav_parent` keeps the parent's tab marked | The side navigation also lists the page under its parent |
+| `nav_links` go in the menu, or in the header with `tab: true` | There's no `nav_links`; put other sites in `cmu.footer.links` |
+| The footer links to the site's GitHub repository; `github_link: false` leaves it out | The footer links only to what you list; add the repository to `cmu.footer.links` |
+| `cmu.office` names the office in the footer | Use `cmu.footer.office` |
+| `cmu.footer.address` defaults to CMU's address | The university's footer always has CMU's address; yours shows only when set |
+| The footer's links start with your pages | They start with Home |
+| `carousel: true` loads the slideshow script | The template's script runs on every page |
+| Full-width pages use the previous template's sections | Rewrite them with the new template's sections; see the [Web Kilt](https://webkilt.andrew.cmu.edu/1/components.html){: .external} |
+| A call to action is a link with the `cta` class | A `Button` in a `Buttons Buttons--alt` row; see [Calls to Action](#calls-to-action) |
+| Markdown `##` headings get a line above them | Headings have no line; use a section break where one belongs |

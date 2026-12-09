@@ -2,7 +2,9 @@
 
 Jekyll & Plaid is a GitHub Pages theme in Carnegie Mellon style: Markdown
 docs and full-width pages built from Carnegie Mellon's web template and the
-[Carnegie Mellon Web Kilt](https://webkilt.andrew.cmu.edu/).
+[Carnegie Mellon Web Kilt](https://webkilt.andrew.cmu.edu/). This is release
+line 1, on CMU's new web template (cmu_base); line 0, on the previous
+template, is on the `0.x` branch.
 
 Docs: https://themes.andrew.cmu.edu/jekyll-and-plaid/
 
@@ -13,9 +15,9 @@ Docs: https://themes.andrew.cmu.edu/jekyll-and-plaid/
 In your repository's `_config.yml`:
 
 ```yaml
-remote_theme: cmu-web/cmu-web-jekyll-and-plaid
+remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0
 title: Your Office or Project
-description: A line under the name
+description: A sentence about the site, for search engines and link previews
 ```
 
 Turn on GitHub Pages for the repository, and each Markdown file becomes a

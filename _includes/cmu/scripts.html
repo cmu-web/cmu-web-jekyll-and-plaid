@@ -1,8 +1,4 @@
-<script src="{{ tpl }}/js/list.min.js"></script>
-<script src="{{ tpl }}/js/jquery-1.10.1.min.js"></script>
-<script src="{{ tpl }}/js/main.6.7.min.js"></script>
-{%- if page.carousel %}
-<script src="{{ tpl }}/js/flickity.pkgd.min.js"></script>
-{%- endif %}
-<script src="{{ kitcdn }}/js/cmu-app.js"></script>
-<script src="{{ '/assets/js/jekyll-and-plaid.js' | relative_url }}"></script>
+    {%- comment -%} The template's shared script, then the kit's, which also runs the header's toggles {%- endcomment %}
+    <script defer src="{{ tpl }}/dist/assets/script2.js"></script>
+    <script src="{{ kitcdn }}/js/cmu-app.js"></script>
+    <script src="{{ '/assets/js/jekyll-and-plaid.js' | relative_url }}"></script>

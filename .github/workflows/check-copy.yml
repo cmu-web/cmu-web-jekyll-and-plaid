@@ -4,7 +4,7 @@ name: Check Copy
 # ("1200 × 630"); the letter x is only for code and file names.
 on:
   push:
-    branches: [0.x]
+    branches: [1.x]
   pull_request:
 
 permissions:

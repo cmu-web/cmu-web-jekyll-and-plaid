@@ -11,7 +11,8 @@ with a small Markdown example if you can.
 
 ## Submit a Pull Request
 
-- Branch from `0.x` and open the pull request against `0.x`.
+- Branch from the line's branch (`1.x` for this line, `0.x` for line 0) and
+  open the pull request against it.
 - Keep it to one concern.
 - Explain the problem, the resulting behavior and how you checked the change.
 - Run the gem's tests (`bundle exec rake test` in `packages/jekyll`; see
@@ -22,7 +23,7 @@ with a small Markdown example if you can.
 ## Code and Writing Style
 
 - Follow the Web Kilt's [writing
-  conventions](https://webkilt.andrew.cmu.edu/0/conventions.html) for
+  conventions](https://webkilt.andrew.cmu.edu/1/conventions.html) for
   documentation: AP style, and Title Case for headings, buttons and labels.
 - Use made-up content in examples, and Andrew Carnegie (ac00) for a person.
 - Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)

@@ -1,24 +1,22 @@
 {%- comment -%}
   A full-width page: the same header and footer as the default layout, with the page's own
-  template sections (heroes, sections with background colors, grids, a content area with a sidebar) placed straight
-  into #content instead of one column. Write the page in HTML. Front matter, all optional:
+  template sections (heroes, full-width sections, router lists, a ContentSidebar) placed
+  straight into main. Write the page in HTML. The breadcrumbs go first; a page with a hero
+  includes cmu/breadcrumbs.html right after it instead. Front matter, optional:
     breadcrumbs  false to leave them off; the home page never has them
-    carousel     true to load the template's carousel script, for a js-flickityCustom section
 {%- endcomment -%}
 {%- include cmu/settings.html -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'en' }}">
 {% include cmu/head.html -%}
-<body class="no-js"{% unless site.cmu.menu_open %} data-cmu-menu="closed"{% endunless %}>
-<div id="container">
+  <body class="page-node-type-secondary">
 {% include cmu/header.html %}
-  <main id="content">
-{%- unless page.breadcrumbs == false %}{% include cmu/breadcrumbs.html %}{% endunless %}
+    <main id="main-content">
+{%- unless page.breadcrumbs == false or content contains 'class="Breadcrumbs"' %}{% include cmu/breadcrumbs.html %}{% endunless %}
 {{ content }}
-  </main>
+    </main>
 
 {% include cmu/footer.html -%}
-</div>
 {% include cmu/scripts.html -%}
-</body>
+  </body>
 </html>

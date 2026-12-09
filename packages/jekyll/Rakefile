@@ -12,8 +12,8 @@ task :assets do
   FileUtils.rm_rf(THEME)
   THEME.each { |dir| FileUtils.cp_r(File.join(SITE, dir), dir) }
   FileUtils.cp(File.join(SITE, 'LICENSE'), 'LICENSE')
-  tag = ENV['GITHUB_REF_TYPE'] == 'tag' ? ENV.fetch('GITHUB_REF_NAME') : `git describe --tags --abbrev=0 --match "[0-9]*" 2>/dev/null`.strip
-  File.write('VERSION', "#{tag.empty? ? '0.0.0' : tag}\n")
+  tag = ENV['GITHUB_REF_TYPE'] == 'tag' ? ENV.fetch('GITHUB_REF_NAME') : `git describe --tags --abbrev=0 --match "1.*" 2>/dev/null`.strip
+  File.write('VERSION', "#{tag.empty? ? '1.0.0' : tag}\n")
 end
 
 desc 'Remove the copied files and the build'

@@ -1,14 +1,18 @@
 {%- comment -%}
-  Reads the site's settings for the other includes. Every layout includes it first.
+  Read the site's settings for the other includes. Every layout includes it first.
 {%- endcomment -%}
 {%- assign cmu = site.cmu -%}
-{%- assign kit = cmu.kit | default: "0.8.30" -%}
+{%- assign kit = cmu.kit | default: "1.0.0" -%}
+{%- comment -%} The kit's files: cmu.kit_url (a folder holding css/ and js/), or the cmu.kit release on jsDelivr {%- endcomment -%}
 {%- assign kitcdn = "https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@" | append: kit -%}
-{%- assign tpl = "https://www.cmu.edu/common/standard-v6" -%}
-{%- assign roof = "red invert" -%}
-{%- if cmu.roof == "gray" or cmu.roof == "grey" -%}{%- assign roof = "darkgrey invert" -%}{%- elsif cmu.roof == "white" -%}{%- assign roof = "" -%}{%- endif -%}
+{%- if cmu.kit_url -%}{%- assign kitcdn = cmu.kit_url -%}{%- endif -%}
+{%- assign tpl = "https://www.cmu.edu/themes/custom/cmu_base" -%}
 {%- assign home = false -%}{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign home = true -%}{%- endif -%}
-{%- comment -%} The page this one sits under, by file name (nav_parent): in the breadcrumbs, and its tab stays marked {%- endcomment -%}
+{%- comment -%} The home page's label in the navigation: its nav_title, or Home {%- endcomment -%}
+{%- assign homepage = site.html_pages | where: "url", "/" | first -%}
+{%- unless homepage -%}{%- assign homepage = site.html_pages | where: "url", "/index.html" | first -%}{%- endunless -%}
+{%- assign homelabel = homepage.nav_title | default: "Home" -%}
+{%- comment -%} The page this one sits under, by file name (nav_parent): in the breadcrumbs, and its navigation item stays marked {%- endcomment -%}
 {%- assign navparent = nil -%}{%- if page.nav_parent -%}{%- assign navparent = site.html_pages | where: "path", page.nav_parent | first -%}{%- endif -%}
 {%- if cmu.nav -%}
   {%- assign navpages = "" | split: "" -%}
@@ -29,5 +33,4 @@
 {%- assign previewalt = site.title | append: "'s home page." -%}
 {%- assign parent = cmu.parent -%}
 {%- assign footer = cmu.footer -%}
-{%- assign office = footer.office | default: cmu.office | default: site.title -%}
-{%- if footer.address -%}{%- assign address = footer.address -%}{%- else -%}{%- assign address = "Carnegie Mellon University|5000 Forbes Avenue|Pittsburgh, PA 15213" | split: "|" -%}{%- endif -%}
+{%- assign office = footer.office | default: site.title -%}

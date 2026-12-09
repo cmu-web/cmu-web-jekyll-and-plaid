@@ -6,7 +6,9 @@ before changing anything. The rules agents most often break here:
 - Pages use CMU's template and the Web Kilt, nothing else.
 - Before writing markup, find the component: ask the Web Kilt MCP server
   (https://webkilt.andrew.cmu.edu/mcp) or browse the Components page
-  (https://webkilt.andrew.cmu.edu/0/components.html).
+  (https://webkilt.andrew.cmu.edu/1/components.html). This is release line 1,
+  on CMU's new template (cmu_base, its Drupal markup); line 0 is the `0.x`
+  branch and stays as it is.
 - Use the template's classes first, then the Kilt's (cmu-). Never add a
   project-specific class or a stylesheet rule here. If the Kilt lacks
   something, say so and stop; it gets added to the Kilt.
@@ -20,5 +22,5 @@ before changing anything. The rules agents most often break here:
 - The theme has to build on GitHub Pages (Jekyll 3 and its allowed plugins)
   and with the gem on Jekyll 4. Check both when a layout changes.
 - Made-up people only (e.g., Andrew Carnegie, ac00).
-- Follow the Web Kilt's [writing conventions](https://webkilt.andrew.cmu.edu/0/conventions.html).
+- Follow the Web Kilt's [writing conventions](https://webkilt.andrew.cmu.edu/1/conventions.html).
 - Versions use semantic versioning as plain numbers (e.g., `0.1.0`).

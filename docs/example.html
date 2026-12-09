@@ -1,46 +1,65 @@
 ---
 layout: sections
-title: Example Full-Width Page
+title: Spring Carnival Sweepstakes
 description: A made-up page built with the sections layout, to show what it does.
 nav_exclude: true
 ---
-<div class="content wide darkgrey invert">
-  <div>
-    <p><strong>This is an example page with made-up content. To make your own, see <a href="writing.html#full-width-pages">Full-Width Pages</a>.</strong></p>
-  </div>
-</div>
-
-<!-- The sidebar must touch the content div (no whitespace) -->
-<div class="content">
-  <div>
-    <h1>Borrow a Camera</h1>
-    <p class="cmu-lead">Reserve one in about a minute, and pick it up at the desk.</p>
-    <ol class="cmu-steps">
-      <li>Sign in and select <strong>Cameras</strong>.</li>
-      <li>Pick a day and a kit.</li>
-      <li>Bring your ID to the desk on that day.</li>
-    </ol>
-    <p><a class="cta" href="#loans">See How Long You Can Keep It</a></p>
-  </div><div class="sidebar">
-    <div class="blue invert">
-      <h1>Questions?</h1>
-      <p>The desk is open 9 a.m. to 5 p.m. on weekdays.</p>
+<section class="Hero theme-dark">
+  <div class="Hero__wrapper">
+    <div class="Hero__background"><img src="https://placemellon.andrew.cmu.edu/1920/1080?category=campus" width="1920" height="1080" alt="The Carnegie Mellon campus."></div>
+    <div class="Hero__main-content Common flush">
+      <h1>Spring Carnival Sweepstakes</h1>
     </div>
   </div>
-</div>
+</section>
+{% include cmu/breadcrumbs.html %}
 
-<div class="grid column3 grey boxes" id="loans">
-  <h1>How Long You Can Keep It</h1>
-  <div>
-    <h2>For a Class</h2>
-    <p>Up to a week, with your course number.</p>
+<section class="Section">
+  <div class="Section__main flush">
+    <div class="Common flush">
+      <div class="cmu-Callout">
+        <p class="cmu-label">Example</p>
+        <p>This is an example page with made-up content. To make your own, see <a href="writing.html#full-width-pages">Full-Width Pages</a>.</p>
+      </div>
+      <h2>Register a Team</h2>
+      <p class="text-intro">Enter a buggy in about a minute, and the chair confirms by email.</p>
+      <ol class="cmu-Steps">
+        <li>Sign in and select <strong>Teams</strong>.</li>
+        <li>Name your driver and five pushers.</li>
+        <li>Pick a heat for prelims.</li>
+      </ol>
+      <div class="Buttons Buttons--alt"><a class="Button" href="#heats">See the Heats</a></div>
+    </div>
   </div>
-  <div>
-    <h2>For a Club</h2>
-    <p>Up to three days, with your club's adviser.</p>
+</section>
+
+<section class="Section Section--gray" id="heats">
+  <div class="Section__header flush"><h2>Heats and Roll Times</h2></div>
+  <div class="Section__main flush">
+    <div class="Panel">
+      <div class="Panel__grid Panel__grid--3">
+        <div class="Panel__item Common flush">
+          <h3 class="Panel__heading h4">Prelims</h3>
+          <p>Friday morning, three teams a heat, on the Schenley Park course.</p>
+        </div>
+        <div class="Panel__item Common flush">
+          <h3 class="Panel__heading h4">Finals</h3>
+          <p>Saturday morning, the six fastest roll times from prelims.</p>
+        </div>
+        <div class="Panel__item Common flush">
+          <h3 class="Panel__heading h4">Exhibition</h3>
+          <p>Alumni teams roll after the finals, for the fun of it.</p>
+        </div>
+      </div>
+    </div>
   </div>
-  <div>
-    <h2>For Yourself</h2>
-    <p>One day, returned by 5 p.m.</p>
+</section>
+
+<section class="CTAPanel theme-dark">
+  <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/1600/900?category=campus" width="1600" height="900" alt="The Carnegie Mellon campus."></figure>
+  <div class="Common flush">
+    <h2>Watch Your Heat</h2>
+    <p>We film every heat from the Hill to the finish and send your team the captioned video.</p>
+    <div class="Buttons Buttons--alt"><a class="Button" href="#heats">Find Your Heat</a></div>
   </div>
-</div>
+</section>
