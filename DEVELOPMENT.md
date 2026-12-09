@@ -68,6 +68,31 @@ The Publish Gem workflow runs the same tests on every push and pull request.
 For a change to how pages look, also preview the docs site with your changes
 (see [Preview Theme Changes](#preview-theme-changes)).
 
+### Check Links
+
+`tools/check-links.sh` builds the docs site with the theme in your checkout,
+in a temporary folder, and checks the links between its pages, to their
+images, scripts and styles, and to `#` anchors, which must match an `id` on
+the target page. It checks the built files offline with
+[lychee](https://lychee.cli.rs/), using the settings in `lychee.toml`. Run
+it from the checkout after `bundle install` in `docs/`:
+
+```bash
+tools/check-links.sh
+```
+
+The command uses `lychee` from your `PATH`, or runs it through Nix when
+`nix` is installed. Otherwise, install it with Homebrew
+(`brew install lychee`), Cargo (`cargo install lychee`) or a release binary
+from [lychee's releases](https://github.com/lycheeverse/lychee/releases).
+The Check Copy workflow runs it on every push and pull request.
+
+Links to other sites aren't part of this check. The
+[Check Links workflow](.github/workflows/check-links.yml) checks them
+weekly and opens an issue listing the broken ones, or updates the one
+already open. Exclude a link in `lychee.toml` only when no checker can
+reach it, with a comment saying why.
+
 ## Maintain the Docs Preview
 
 The docs site publishes `docs/images/cmu-web-preview.webp` for cards and

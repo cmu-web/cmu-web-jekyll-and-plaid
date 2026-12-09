@@ -15,3 +15,6 @@ packages/jekyll/VERSION
 docs/_layouts/
 docs/_includes/
 docs/assets/
+
+# lychee's link cache
+.lycheecache
