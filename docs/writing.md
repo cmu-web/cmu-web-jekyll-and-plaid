@@ -28,8 +28,13 @@ To leave out a single page, give it `published: false` in its front matter.
 
 ## Navigation
 
-Every page with a title appears in the site's navigation, in the header and
-the menu. To order them, give a page `nav_order` in its front matter; to build
+The navigation, in the header and the menu, starts with Home, a link to your
+site's home page, then lists every page with a title. The CMU wordmark at the
+top of every page goes to www.cmu.edu, so Home and your site's name are the
+ways back. To label the home page's tab something other than Home, give the
+home page `nav_title`.
+
+To order the other pages, give a page `nav_order` in its front matter; to build
 a page without listing it, such as one you link to from another page, give it
 `nav_exclude: true`.
 
@@ -74,11 +79,12 @@ nav_exclude: true
 ```
 
 To list the navigation in one place instead, name the pages in order in
-`_config.yml`; the list replaces `nav_order` and `nav_exclude`:
+`_config.yml`; the list replaces `nav_order` and `nav_exclude`. Name the home
+page first, so the navigation starts with Home:
 
 ```yaml
 cmu:
-  nav: [writing.md, setup.md, faq.md]
+  nav: [index.md, writing.md, setup.md, faq.md]
 ```
 
 To list other sites after your pages, such as a channel or a related site,
@@ -153,7 +159,7 @@ Tables are striped and fill the page's width.
 | `description` | A line under the name                    | None       |
 | `cmu.roof`    | The strip across the top: `red`, `gray` or `white` | `red` |
 | `cmu.footer`  | The footer's office, address, phone, email and links | `title` and CMU's address |
-| `cmu.nav`     | The pages in the navigation, in order    | Every page with a title |
+| `cmu.nav`     | The pages in the navigation, in order    | Home, then every page with a title |
 | `cmu.nav_links` | Other sites, after the pages in the navigation | None |
 | `cmu.parent`  | The office your site belongs to, first in the breadcrumbs | None |
 | `cmu.kit`     | The [Web Kilt](https://webkilt.andrew.cmu.edu/) release to load | `0.8.30` |

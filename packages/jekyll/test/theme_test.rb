@@ -81,6 +81,26 @@ class ThemeTest < Minitest::Test
     end
   end
 
+  def test_the_navigation_starts_with_home
+    build(SITE) do |out|
+      home = File.read(File.join(out, 'index.html'))
+      assert_match %r{<nav id="nav">\s*<ul>\s*<li class="active"><a href="/" aria-current="page">Home</a></li>\s*<li><a href="/getting-started.html">}, home,
+                   'Home comes first and is marked on the home page'
+      page = File.read(File.join(out, 'getting-started.html'))
+      assert_match %r{<nav id="nav">\s*<ul>\s*<li><a href="/">Home</a></li>}, page, 'Home comes first on other pages'
+    end
+    site = SITE.reject { |name| name == 'README.md' }.merge('index.md' => "---\nnav_title: Overview\n---\n# Welcome\n")
+    build(site) do |out|
+      assert_includes File.read(File.join(out, 'getting-started.html')), '<li><a href="/">Overview</a></li>',
+                      "the home page's nav_title labels its tab"
+    end
+    site = SITE.merge('_config.yml' => SITE['_config.yml'] + "baseurl: /project\n")
+    build(site) do |out|
+      assert_includes File.read(File.join(out, 'getting-started.html')), '<li><a href="/project/">Home</a></li>',
+                      "a site at a subpath links its own home page"
+    end
+  end
+
   def test_the_theme_script_is_copied_into_the_site
     build(SITE) do |out|
       assert File.file?(File.join(out, 'assets/js/jekyll-and-plaid.js'))

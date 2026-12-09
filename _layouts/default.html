@@ -7,10 +7,11 @@
     cmu.kit      the Web Kilt release to load (default 0.8.30, the one the theme is tested with)
     cmu.parent   the office or site this one belongs to (title and url): first in
                  the breadcrumbs, and the description links to it
-    cmu.nav      the pages in the navigation, in order, by file name; without
-                 it, every page with a title, by nav_order in its front matter
-                 (a page with nav_secondary: true goes in the menu only, after the tabs;
-                 nav_title gives a page's tab a label of its own)
+    cmu.nav      the pages in the navigation, in order, by file name (list the home
+                 page first); without it, the home page, then every page with a title,
+                 by nav_order in its front matter (a page with nav_secondary: true goes
+                 in the menu only, after the tabs; nav_title gives a page's tab a label
+                 of its own, and the home page's tab says Home without one)
     cmu.footer   office (defaults to title), address (a list of lines),
                  phone, email (a Contact Us link) and links (title and url)
     cmu.github_link  false leaves out the menu's link to the site's GitHub repository

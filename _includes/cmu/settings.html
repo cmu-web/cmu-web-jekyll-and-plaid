@@ -10,6 +10,9 @@
 {%- assign home = false -%}{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign home = true -%}{%- endif -%}
 {%- comment -%} The page this one sits under, by file name (nav_parent): in the breadcrumbs, and its tab stays marked {%- endcomment -%}
 {%- assign navparent = nil -%}{%- if page.nav_parent -%}{%- assign navparent = site.html_pages | where: "path", page.nav_parent | first -%}{%- endif -%}
+{%- comment -%} The home page, whose tab says its nav_title or Home {%- endcomment -%}
+{%- assign homepage = site.html_pages | where: "url", "/" | first -%}
+{%- unless homepage -%}{%- assign homepage = site.html_pages | where: "url", "/index.html" | first -%}{%- endunless -%}
 {%- if cmu.nav -%}
   {%- assign navpages = "" | split: "" -%}
   {%- for name in cmu.nav -%}
@@ -21,7 +24,10 @@
   {%- comment -%} Pages with a nav_order first, in that order; then the rest, by title {%- endcomment -%}
   {%- assign ordered = listed | where_exp: "p", "p.nav_order" | sort: "nav_order" -%}
   {%- assign rest = listed | where_exp: "p", "p.nav_order == nil" | sort: "title" -%}
-  {%- assign navpages = ordered | concat: rest -%}
+  {%- comment -%} The home page first, as Home {%- endcomment -%}
+  {%- assign navpages = "" | split: "" -%}
+  {%- if homepage -%}{%- assign navpages = navpages | push: homepage -%}{%- endif -%}
+  {%- assign navpages = navpages | concat: ordered | concat: rest -%}
 {%- endif -%}
 {%- comment -%} The link preview image: cmu.preview, or images/preview.jpg when the site has one {%- endcomment -%}
 {%- assign preview = cmu.preview -%}
