@@ -1,10 +1,9 @@
 # CMU Style for Jekyll
 
-A theme with a checkered past: GitHub Pages sites in CMU style, built from
-Carnegie Mellon's web template and the
-[Carnegie Mellon Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external}. Write your
-docs in Markdown the way you already do, and build a home page from the
-template's full-width sections; both match the rest of cmu.edu.
+GitHub Pages sites in CMU style, built from Carnegie Mellon's web template
+and the Carnegie Mellon Web Kilt. Write your docs in Markdown the way you
+already do, and build a home page from the template's full-width sections;
+both match the rest of cmu.edu.
 {: .text-intro}
 
 ## Use It
@@ -12,7 +11,7 @@ template's full-width sections; both match the rest of cmu.edu.
 In your repository's `_config.yml`, name the theme and your site:
 
 ```yaml
-remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.3
+remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.4
 title: Your Office or Project
 description: A sentence about the site, for search engines and link previews
 ```
