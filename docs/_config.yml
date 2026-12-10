@@ -8,11 +8,10 @@ title: Jekyll & Plaid
 description: A theme with a checkered past
 url: https://themes.andrew.cmu.edu
 cmu:
-  preview_alt: "Jekyll & Plaid's docs home page: A theme with a checkered past, in CMU's template with a red roof."
+  preview_alt: "Jekyll & Plaid's docs home page in CMU's template: the black header with CMU's red logo square, the page's title and introduction, and the side navigation."
   google_tag: GTM-WCGJV4Z9
   footer:
-    phone: 412-268-0000
-    email: jekyll-and-plaid@example.edu
+    note: A theme with a checkered past
     links:
       - title: Carnegie Mellon Web Kilt
         url: https://webkilt.andrew.cmu.edu/

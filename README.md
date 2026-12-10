@@ -8,14 +8,14 @@ template, is on the `0.x` branch.
 
 Docs: https://themes.andrew.cmu.edu/jekyll-and-plaid/
 
-[![Jekyll & Plaid at work: a full-width page with numbered steps and a blue callout, under the CMU roof.](docs/images/in-use.jpg)](https://themes.andrew.cmu.edu/jekyll-and-plaid/)
+[![Jekyll & Plaid at work: a full-width page with a photo hero, under CMU's black header and red logo square.](docs/images/in-use.jpg)](https://themes.andrew.cmu.edu/jekyll-and-plaid/)
 
 ## Install
 
 In your repository's `_config.yml`:
 
 ```yaml
-remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.2
+remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.3
 title: Your Office or Project
 description: A sentence about the site, for search engines and link previews
 ```

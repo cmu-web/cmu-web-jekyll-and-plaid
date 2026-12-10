@@ -41,7 +41,7 @@ class ThemeTest < Minitest::Test
     build(SITE) do |out|
       home = File.read(File.join(out, 'index.html'))
       assert_includes home, 'https://www.cmu.edu/themes/custom/cmu_base/dist/assets/all.css'
-      assert_includes home, 'https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.4/css/cmu-cms.css'
+      assert_includes home, 'https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.5/css/cmu-cms.css'
       assert_includes home, "Andrew Carnegie&#39;s Project"
       assert_includes home, 'href="/getting-started.html"', 'links between Markdown files become page links'
       assert_includes home, '<a class="Header__mega-link" href="/" aria-current="page"><span class="menu-no-wrap">Home</span></a>',
@@ -142,6 +142,56 @@ class ThemeTest < Minitest::Test
       assert_match %r{<p><a href="/getting-started.html">Getting Started</a></p>\s*<button class="Button Button--alt Footer__back-to-top">},
                    home, "without links, Back to top ends the last page's column"
       assert_includes home, %(<h3 class="h3">Andrew Carnegie's Project</h3>), 'the office defaults to the title'
+    end
+  end
+
+  def test_audience_links_go_in_the_utility_bar_and_the_menu
+    site = SITE.merge(
+      '_config.yml' => SITE['_config.yml'] + <<~YAML,
+        cmu:
+          utility:
+            - title: Current Students
+              url: https://www.cmu.edu/current-students
+            - title: Alumni
+              url: https://www.cmu.edu/engage/alumni/
+      YAML
+    )
+    build(site) do |out|
+      home = File.read(File.join(out, 'index.html'))
+      assert_match %r{<header class="Header Header--college">\s*<div class="Header__utility">\s*<nav aria-label="More links">\s*<ul class="Header__audience">},
+                   home, 'the utility bar comes first in the header'
+      assert_match %r{</ul>\s*<div class="Header__utility Header__utility--mobile">\s*<ul class="Header__audience">}, home,
+                   'a copy ends the menu, for phones'
+      assert_equal 2, home.scan('<a class="link-underline-swipe" href="https://www.cmu.edu/current-students">Current Students</a>').size,
+                   'a utility link to another site gets no mark'
+      assert_equal 2, home.scan('<a class="link-underline-swipe" href="https://www.cmu.edu/engage/alumni/">Alumni</a>').size
+    end
+  end
+
+  def test_secondary_pages_go_in_the_side_navigation_only
+    site = SITE.merge('heats.md' => "---\nnav_secondary: true\n---\n# Heats and Roll Times\n")
+    build(site) do |out|
+      home = File.read(File.join(out, 'index.html'))
+      refute_includes home, 'Header__utility', 'a secondary page stays out of the utility bar'
+      refute_includes home, '<a class="Header__mega-link" href="/heats.html"', 'and leaves the main navigation'
+      assert_includes home, '<a class="link-underline-swipe" href="/heats.html">Heats and Roll Times</a>',
+                      'the side navigation lists it'
+      refute_includes home, '<a href="/heats.html">Heats and Roll Times</a></p>', 'it gets no site map column'
+    end
+  end
+
+  def test_a_site_without_utility_links_has_no_utility_bar
+    build(SITE) do |out|
+      refute_includes File.read(File.join(out, 'index.html')), 'Header__utility'
+    end
+  end
+
+  def test_the_footer_can_drop_the_prefooter
+    site = SITE.merge('_config.yml' => SITE['_config.yml'] + "cmu:\n  footer:\n    prefooter: false\n")
+    build(site) do |out|
+      home = File.read(File.join(out, 'index.html'))
+      refute_includes home, 'region-prefooter', 'no PreFooter'
+      assert_includes home, '<div class="Footer__nav">', 'the site map stays'
     end
   end
 

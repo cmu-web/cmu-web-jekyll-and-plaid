@@ -3,19 +3,23 @@
   the Carnegie Mellon Web Kilt. Settings, all optional, in _config.yml:
     title        the site's name, in the header, the side navigation and the footer
     description  the meta description of pages without their own
-    cmu.kit      the Web Kilt release to load (default 1.0.0-rc.4, the one the theme is tested with)
+    cmu.kit      the Web Kilt release to load (default 1.0.0-rc.5, the one the theme is tested with)
     cmu.kit_url  a folder to load the kit's css/ and js/ from instead of jsDelivr, such as a
                  local copy of the kit while you work on it (no slash at the end)
     cmu.parent   the office or site this one belongs to (title and url): first in the
                  breadcrumbs, and linked in the footer
     cmu.nav      the pages in the navigation, in order, by file name; without it, every page
                  with a title, by nav_order in its front matter (nav_secondary: true leaves a
-                 page out of the header and lists it last in the side navigation; nav_title
-                 gives a page a label of its own; nav_parent lists a page under another in the
-                 side navigation; nav_exclude: true leaves it out)
+                 page out of the header and the footer and lists it last in the side
+                 navigation; nav_title gives a page a label of its own; nav_parent lists a page
+                 under another in the side navigation; nav_exclude: true leaves it out)
+    cmu.utility  audience links for the utility bar (title and url), such as Current Students
+                 and Alumni; the bar sits over the header, and at the end of the menu on
+                 phones; without it, the site has no utility bar
     cmu.footer   office (defaults to title), address (a list of lines), phone, email (a
-                 Contact Us link), email_subject (its subject line) and links (title and url),
-                 in the footer's PreFooter after Home and the pages
+                 Contact Us link), email_subject (its subject line) and note (one line in large
+                 type) in the footer's PreFooter, and prefooter: false leaves it out; links
+                 (title and url) get the last column of the site map, headed links_title
     cmu.preview  the link preview image (default images/preview.jpg, when the site has one)
     cmu.preview_alt  its alt text (default "<title>'s home page.")
     cmu.google_tag  a Google tag ID to load on every page

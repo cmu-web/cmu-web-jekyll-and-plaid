@@ -59,9 +59,9 @@ nav_order: 2
 ---
 ```
 
-The header has room for four or five pages after Home. To keep a page out of
-the header and the footer, give it `nav_secondary: true`. It appears in the
-side navigation after the others:
+The header has room for four or five pages after Home. To move a page out
+of the main navigation, give it `nav_secondary: true`. The side navigation
+and the footer list it after the others:
 
 ```yaml
 ---
@@ -102,6 +102,26 @@ To list the navigation in one place instead, name the pages in order in
 cmu:
   nav: [writing.md, setup.md, faq.md]
 ```
+
+### Utility Bar
+
+The utility bar is for audience links, such as Current Students and Alumni.
+It sits over the header on a wide screen and at the end of the menu on
+phones, and it draws more attention than the main navigation, so keep your
+own pages and other links out of it. Most sites leave it out; without
+`cmu.utility`, the header starts with the template's thin red line. Like the
+template's own utility links, these get no mark for another site:
+
+```yaml
+cmu:
+  utility:
+    - title: Current Students
+      url: https://www.cmu.edu/current-students
+    - title: Alumni
+      url: https://www.cmu.edu/engage/alumni/
+```
+
+### Parent Office
 
 If your site belongs to a larger office, name it as the `parent`. It comes
 first in the breadcrumbs, and the footer links to it under your office's
@@ -147,6 +167,9 @@ Home stays out. The template lays out four columns; keep to four main
 pages. Your `links` get a column of their own after your pages, under
 `links_title`; a link to another site gets the Web Kilt's mark for one.
 
+For no office section at all, so the page ends on its last section and the
+university's footer, set `prefooter: false`. The site map stays.
+
 ## Tables
 
 Tables fill the page's width, with a black rule under the header row and
@@ -161,9 +184,11 @@ column heading above its value.
 | `cmu.footer.email_subject` | The subject of the message the Contact Us link starts | None |
 | `cmu.footer.note` | One line in large type beside your office's details | None |
 | `cmu.footer.links_title` | The heading of the site map's column for `cmu.footer.links` | "Links" |
+| `cmu.footer.prefooter` | `false` leaves your office's section out of the footer | `true` |
+| `cmu.utility` | Audience links in the utility bar, over the header | None |
 | `cmu.nav` | The pages in the navigation, in order | Every page with a title |
 | `cmu.parent` | The office your site belongs to, first in the breadcrumbs | None |
-| `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0-rc.4` |
+| `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0-rc.5` |
 | `cmu.kit_url` | A folder to load the kit's `css/` and `js/` from instead | None |
 | `cmu.preview` | The link preview image | `images/preview.jpg`, if there is one |
 | `cmu.preview_alt` | The preview image's alt text | "Your Site's home page." |
@@ -325,7 +350,7 @@ differences:
 | `nav_secondary` puts a page in the menu only | It keeps a page out of the header and the footer; the side navigation lists it last |
 | `nav_parent` keeps the parent's tab marked | The side navigation also lists the page under its parent |
 | `nav_links` go in the menu, or in the header with `tab: true` | There's no `nav_links`; put other sites in `cmu.footer.links` |
-| The footer links to the site's GitHub repository; `github_link: false` leaves it out | The footer links only to what you list; add the repository to `cmu.footer.links` |
+| The footer links to the site's GitHub repository; `github_link: false` leaves it out | The site links only to what you list; add the repository to `cmu.footer.links` |
 | `cmu.office` names the office in the footer | Use `cmu.footer.office` |
 | `cmu.footer.address` defaults to CMU's address | The university's footer always has CMU's address; yours shows only when set |
 | The footer's links start with your pages | The university footer's columns are your site map, without Home |

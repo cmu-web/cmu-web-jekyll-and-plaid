@@ -15,7 +15,7 @@ Gem::Specification.new do |spec|
   spec.files = Dir['_layouts/**/*', '_includes/**/*', 'assets/**/*'] + %w[LICENSE README.md VERSION]
   spec.metadata = {
     'source_code_uri' => 'https://github.com/cmu-web/cmu-web-jekyll-and-plaid',
-    'documentation_uri' => 'https://github.com/cmu-web/cmu-web-jekyll-and-plaid/tree/main/packages/jekyll#readme',
+    'documentation_uri' => 'https://github.com/cmu-web/cmu-web-jekyll-and-plaid/tree/1.x/packages/jekyll#readme',
     'bug_tracker_uri' => 'https://github.com/cmu-web/cmu-web-jekyll-and-plaid/issues',
     'rubygems_mfa_required' => 'true'
   }

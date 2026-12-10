@@ -1,5 +1,6 @@
     <footer class="Footer">
-      {%- comment %} The site's own PreFooter: its office and how to reach it, then an optional note in large type beside them (cmu.footer.note) {% endcomment %}
+      {%- comment %} The site's own PreFooter: its office and how to reach it, then an optional note in large type beside them (cmu.footer.note); none with cmu.footer.prefooter: false {% endcomment %}
+      {%- unless footer.prefooter == false %}
       <div class="region region-prefooter">
         <div class="Section Section--full">
           <div class="Section__main flush">
@@ -27,6 +28,7 @@
           </div>
         </div>
       </div>
+      {%- endunless %}
       {%- comment %} The university's footer: CMU's logo, address and phone, the site map in its columns, Back to top and the legal row {% endcomment %}
       <div class="Footer__main">
         <div class="Footer__brand">

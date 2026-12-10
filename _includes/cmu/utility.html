@@ -1,0 +1,8 @@
+{%- comment -%}
+  The utility bar's links: cmu.utility (title and url), such as audience links.
+{%- endcomment %}
+          <ul class="Header__audience">
+            {%- for l in cmu.utility %}
+            <li class="menu-item"><a class="link-underline-swipe" href="{{ l.url }}">{{ l.title }}</a></li>
+            {%- endfor %}
+          </ul>

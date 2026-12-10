@@ -15,7 +15,7 @@ the theme straight from GitHub instead; it doesn't take this gem. In
 `_config.yml`:
 
 ```yaml
-remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.2
+remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.3
 ```
 
 ## In Your Own Build
@@ -44,9 +44,8 @@ plugins:
   - jekyll-titles-from-headings
 ```
 
-The gem installs those plugins for you. For the footer's link to your
-repository, add `jekyll-github-metadata` to your `Gemfile` and plugins too,
-and name the repository in `_config.yml` (`repository: your-org/your-repo`).
+The gem installs those plugins for you. To link to your repository, add it
+to the footer's links with `cmu.footer.links` in `_config.yml`.
 
 [Writing Pages](https://themes.andrew.cmu.edu/jekyll-and-plaid/1/writing.html) covers
 the pages, the home page's sections and the settings you can change.

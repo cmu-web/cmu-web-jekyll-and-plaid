@@ -1,5 +1,13 @@
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
     <header class="Header Header--college">
+      {%- if utility %}
+      {%- comment %} The cmu.utility links in the utility bar, over the header on desktop {% endcomment %}
+      <div class="Header__utility">
+        <nav aria-label="More links">
+{% include cmu/utility.html %}
+        </nav>
+      </div>
+      {%- endif %}
       <div class="Header__primary">
         <div class="Header__logo-wrapper">
           <a class="Header__logo" href="https://www.cmu.edu/" aria-label="Carnegie Mellon University">{%- include cmu/logo-header.html -%}</a>
@@ -21,6 +29,12 @@
               </li>
               {%- endunless %}{% endfor %}
             </ul>
+            {%- if utility %}
+            {%- comment %} The same links at the end of the menu, where phones show them {% endcomment %}
+            <div class="Header__utility Header__utility--mobile">
+{% include cmu/utility.html %}
+            </div>
+            {%- endif %}
           </nav>
         </div>
       </div>

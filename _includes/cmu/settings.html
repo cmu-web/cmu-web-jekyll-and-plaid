@@ -2,7 +2,7 @@
   Read the site's settings for the other includes. Every layout includes it first.
 {%- endcomment -%}
 {%- assign cmu = site.cmu -%}
-{%- assign kit = cmu.kit | default: "1.0.0-rc.4" -%}
+{%- assign kit = cmu.kit | default: "1.0.0-rc.5" -%}
 {%- comment -%} The kit's files: cmu.kit_url (a folder holding css/ and js/), or the cmu.kit release on jsDelivr {%- endcomment -%}
 {%- assign kitcdn = "https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@" | append: kit -%}
 {%- if cmu.kit_url -%}{%- assign kitcdn = cmu.kit_url -%}{%- endif -%}
@@ -31,6 +31,8 @@
 {%- assign preview = cmu.preview -%}
 {%- unless preview -%}{%- assign found = site.static_files | where: "path", "/images/preview.jpg" | first -%}{%- if found -%}{%- assign preview = "/images/preview.jpg" -%}{%- endif -%}{%- endunless -%}
 {%- assign previewalt = site.title | append: "'s home page." -%}
+{%- comment -%} Show the utility bar only when cmu.utility lists links {%- endcomment -%}
+{%- assign utility = false -%}{%- if cmu.utility.size > 0 -%}{%- assign utility = true -%}{%- endif -%}
 {%- assign parent = cmu.parent -%}
 {%- assign footer = cmu.footer -%}
 {%- assign office = footer.office | default: site.title -%}
