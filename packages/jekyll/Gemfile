@@ -5,3 +5,5 @@ gemspec
 
 gem 'rake'
 gem 'minitest', '~> 5.0'
+# Liquid 4 requires bigdecimal, which Ruby 3.4 no longer bundles
+gem 'bigdecimal'
