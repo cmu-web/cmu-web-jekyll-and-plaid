@@ -41,7 +41,7 @@ class ThemeTest < Minitest::Test
     build(SITE) do |out|
       home = File.read(File.join(out, 'index.html'))
       assert_includes home, 'https://www.cmu.edu/themes/custom/cmu_base/dist/assets/all.css'
-      assert_includes home, 'https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.1/css/cmu-cms.css'
+      assert_includes home, 'https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.4/css/cmu-cms.css'
       assert_includes home, "Andrew Carnegie&#39;s Project"
       assert_includes home, 'href="/getting-started.html"', 'links between Markdown files become page links'
       assert_includes home, '<a class="Header__mega-link" href="/" aria-current="page"><span class="menu-no-wrap">Home</span></a>',
@@ -88,6 +88,8 @@ class ThemeTest < Minitest::Test
       refute_includes page, '<a class="Header__mega-link" href="/letters.html"', 'the page itself stays out of the header'
       assert_match %r{aria-label="Toggle submenu" aria-expanded="true"></button>\s*<div class="Subnav__nested">\s*<ul>\s*<li><a class="link-underline-swipe" href="/letters.html" aria-current="page">},
                    page, 'the side navigation lists the page under its parent, open'
+      assert_match %r{<p><a href="/catalog.html">Catalog</a></p>\s*<ul>\s*<li><a href="/letters.html">Letters</a></li>},
+                   page, "the site map lists the page under its parent's column"
     end
   end
 
@@ -99,6 +101,7 @@ class ThemeTest < Minitest::Test
           url: https://www.cmu.edu/student-activities/
         footer:
           office: The Sweepstakes Committee
+          note: Heats begin April 16
           email: buggy@example.edu
           email_subject: Buggy Question & Answer
           address: ["Hunt Library, Room 300", "Pittsburgh, PA 15213"]
@@ -115,8 +118,14 @@ class ThemeTest < Minitest::Test
                       'the subject is URL-encoded, with %20 for spaces'
       assert_includes home, '<a class="link-underline external" href="https://www.cmu.edu/student-activities/">Student Activities</a>'
       assert_includes home, '<p>Hunt Library, Room 300<br>Pittsburgh, PA 15213</p>'
-      assert_match %r{<ul class="Router">\s*<li><a href="/">Home</a></li>\s*<li><a href="/getting-started.html">Getting Started</a></li>},
-                   home, 'the footer lists Home, then the pages'
+      assert_includes home, '<p class="h2">Heats begin April 16</p>', 'the note goes beside the office'
+      refute_includes home, 'class="Router"', 'the PreFooter has no list of pages'
+      assert_match %r{<div class="Footer__nav">\s*<div>\s*<p><a href="/getting-started.html">Getting Started</a></p>},
+                   home, 'the site map starts with the pages, without Home'
+      assert_match %r{<p>Links</p>\s*<ul>\s*<li><a class="external" href="https://www.youtube.com/">},
+                   home, "the footer's links get a column after the pages"
+      assert_match %r{</ul>\s*<button class="Button Button--alt Footer__back-to-top">Back to top</button>\s*</div>\s*</div>},
+                   home, 'Back to top ends the last column'
       assert_includes home, '<li><a class="external" href="https://www.youtube.com/">Buggy on YouTube</a></li>',
                       'a link to another site gets the external mark'
       assert_includes home, '<li><a href="/getting-started.html">Race Rules</a></li>', 'a link on the site does not'
@@ -129,6 +138,9 @@ class ThemeTest < Minitest::Test
       home = File.read(File.join(out, 'index.html'))
       refute_includes home, 'mailto:', 'no email, no Contact Us'
       refute_includes home, 'on GitHub', 'the footer links only to what the site lists'
+      refute_includes home, 'class="h2"', 'no note, no large line'
+      assert_match %r{<p><a href="/getting-started.html">Getting Started</a></p>\s*<button class="Button Button--alt Footer__back-to-top">},
+                   home, "without links, Back to top ends the last page's column"
       assert_includes home, %(<h3 class="h3">Andrew Carnegie's Project</h3>), 'the office defaults to the title'
     end
   end

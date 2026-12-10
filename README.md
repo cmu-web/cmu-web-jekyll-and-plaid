@@ -15,7 +15,7 @@ Docs: https://themes.andrew.cmu.edu/jekyll-and-plaid/
 In your repository's `_config.yml`:
 
 ```yaml
-remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.1
+remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.2
 title: Your Office or Project
 description: A sentence about the site, for search engines and link previews
 ```

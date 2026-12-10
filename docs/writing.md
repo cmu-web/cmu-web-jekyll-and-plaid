@@ -46,8 +46,8 @@ Every buggy passes inspection before its first heat.
 The header lists your site's pages after Home, which links to the home page
 and is marked as the current page there. The side navigation lists the same
 pages under your site's name: at the right of every page, and on phones,
-folded up under the page's title, above the content. The footer lists them
-too, after Home.
+folded up under the page's title, above the content. The university footer
+lists them too, as its site map.
 
 Every page with a title appears in both. To order them, give a page
 `nav_order` in its front matter; to build a page without listing it, such
@@ -117,28 +117,35 @@ cmu:
 ## Footer
 
 The footer starts with your office's own section, on black: its name, a
-Contact Us link, its address and phone, then Home and your pages. Under it
-is the university's footer, with Carnegie Mellon's address, Back to top and
-the university's legal links. Set your office's details in `_config.yml`;
-every line is optional:
+Contact Us link, its address and phone, and an optional note in large type
+beside them. Under it is the university's footer: Carnegie Mellon's address,
+your site map in its columns, Back to top and the university's legal links.
+Set your office's details in `_config.yml`; every line is optional:
 
 ```yaml
 cmu:
   footer:
     office: Your Office
+    note: Heats begin April 16
     address: ["Hunt Library, Room 300", 4909 Frew Street, "Pittsburgh, PA 15213"]
     phone: 412-268-0000
     email: your-office@andrew.cmu.edu
     email_subject: Spring Carnival Sweepstakes Question
+    links_title: More From Your Office
     links:
       - title: Your Office's Main Site
         url: https://www.cmu.edu/your-office/
 ```
 
 The email becomes a Contact Us link; `email_subject` fills in the subject of
-the message it starts. The links follow your pages; a link to another site
-gets the Web Kilt's mark for one. Keep the footer to Home and six links or
-fewer.
+the message it starts. The note is one short line, such as an event's
+dates.
+
+The site map has a column for each main page in the header, its heading
+linking to the page, with the pages under it (`nav_parent`) listed below.
+Home stays out. The template lays out four columns; keep to four main
+pages. Your `links` get a column of their own after your pages, under
+`links_title`; a link to another site gets the Web Kilt's mark for one.
 
 ## Tables
 
@@ -152,9 +159,11 @@ column heading above its value.
 | `description` | What search engines and link previews show for pages without their own | None |
 | `cmu.footer` | Your office's name, address, phone, email and links, in the footer | `title` |
 | `cmu.footer.email_subject` | The subject of the message the Contact Us link starts | None |
+| `cmu.footer.note` | One line in large type beside your office's details | None |
+| `cmu.footer.links_title` | The heading of the site map's column for `cmu.footer.links` | "Links" |
 | `cmu.nav` | The pages in the navigation, in order | Every page with a title |
 | `cmu.parent` | The office your site belongs to, first in the breadcrumbs | None |
-| `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0-rc.1` |
+| `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0-rc.4` |
 | `cmu.kit_url` | A folder to load the kit's `css/` and `js/` from instead | None |
 | `cmu.preview` | The link preview image | `images/preview.jpg`, if there is one |
 | `cmu.preview_alt` | The preview image's alt text | "Your Site's home page." |
@@ -319,7 +328,7 @@ differences:
 | The footer links to the site's GitHub repository; `github_link: false` leaves it out | The footer links only to what you list; add the repository to `cmu.footer.links` |
 | `cmu.office` names the office in the footer | Use `cmu.footer.office` |
 | `cmu.footer.address` defaults to CMU's address | The university's footer always has CMU's address; yours shows only when set |
-| The footer's links start with your pages | They start with Home |
+| The footer's links start with your pages | The university footer's columns are your site map, without Home |
 | `carousel: true` loads the slideshow script | The template's script runs on every page |
 | Full-width pages use the previous template's sections | Rewrite them with the new template's sections; see the [Web Kilt](https://webkilt.andrew.cmu.edu/1/components.html){: .external} |
 | A call to action is a link with the `cta` class | A `Button` in a `Buttons Buttons--alt` row; see [Calls to Action](#calls-to-action) |

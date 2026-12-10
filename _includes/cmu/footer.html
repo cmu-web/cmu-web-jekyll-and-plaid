@@ -1,5 +1,5 @@
     <footer class="Footer">
-      {%- comment %} The site's own PreFooter: its office, contact information and links {% endcomment %}
+      {%- comment %} The site's own PreFooter: its office and how to reach it, then an optional note in large type beside them (cmu.footer.note) {% endcomment %}
       <div class="region region-prefooter">
         <div class="Section Section--full">
           <div class="Section__main flush">
@@ -18,21 +18,16 @@
                 <p>{{ footer.address | join: "<br>" }}{% if footer.address and footer.phone %}<br>{% endif %}{{ footer.phone }}</p>
                 {%- endif %}
               </div>
-              {%- comment %} Home, the site's main pages, then the footer's links; a link to another site gets the kit's external mark {% endcomment %}
-              <ul class="Router">
-                <li><a href="{{ '/' | relative_url }}">{{ homelabel }}</a></li>
-                {%- for p in navpages %}{% unless p.nav_secondary or p.nav_parent %}
-                <li><a href="{{ p.url | relative_url }}">{{ p.nav_title | default: p.title }}</a></li>
-                {%- endunless %}{% endfor %}
-                {%- for l in footer.links %}
-                <li><a{% if l.url contains '://' %} class="external"{% endif %} href="{{ l.url }}">{{ l.title }}</a></li>
-                {%- endfor %}
-              </ul>
+              {%- if footer.note %}
+              <div class="Common flush">
+                <p class="h2">{{ footer.note }}</p>
+              </div>
+              {%- endif %}
             </div>
           </div>
         </div>
       </div>
-      {%- comment %} The university's short footer: CMU's logo, address and phone, Back to top and the legal row {% endcomment %}
+      {%- comment %} The university's footer: CMU's logo, address and phone, the site map in its columns, Back to top and the legal row {% endcomment %}
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -44,7 +39,40 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+        {%- comment %} The site map: a column for each main page, its heading linking to the page and the pages under it (nav_parent) listed below, then a column for the footer's links. Back to top ends the last column {% endcomment %}
+        {%- assign sections = navpages | where_exp: "p", "p.nav_parent == nil" | where_exp: "p", "p.nav_secondary != true" %}
+        <div class="Footer__nav">
+          {%- for s in sections %}
+          <div>
+            <p><a href="{{ s.url | relative_url }}">{{ s.nav_title | default: s.title }}</a></p>
+            {%- assign children = navpages | where: "nav_parent", s.path | where_exp: "p", "p.nav_secondary != true" %}
+            {%- if children.size > 0 %}
+            <ul>
+              {%- for c in children %}
+              <li><a href="{{ c.url | relative_url }}">{{ c.nav_title | default: c.title }}</a></li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+            {%- if forloop.last and footer.links == nil %}
+            <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+            {%- endif %}
+          </div>
+          {%- endfor %}
+          {%- if footer.links %}
+          <div>
+            <p>{{ footer.links_title | default: "Links" }}</p>
+            <ul>
+              {%- for l in footer.links %}
+              <li><a{% if l.url contains '://' %} class="external"{% endif %} href="{{ l.url }}">{{ l.title }}</a></li>
+              {%- endfor %}
+            </ul>
+            <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+          </div>
+          {%- endif %}
+          {%- if sections.size == 0 and footer.links == nil %}
+          <div><button class="Button Button--alt Footer__back-to-top">Back to top</button></div>
+          {%- endif %}
+        </div>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright &copy; {{ site.time | date: "%Y" }} Carnegie Mellon University</p></div>

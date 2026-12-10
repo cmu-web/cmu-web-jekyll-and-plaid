@@ -15,7 +15,7 @@ the theme straight from GitHub instead; it doesn't take this gem. In
 `_config.yml`:
 
 ```yaml
-remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.1
+remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.2
 ```
 
 ## In Your Own Build

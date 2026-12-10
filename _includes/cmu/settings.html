@@ -2,7 +2,7 @@
   Read the site's settings for the other includes. Every layout includes it first.
 {%- endcomment -%}
 {%- assign cmu = site.cmu -%}
-{%- assign kit = cmu.kit | default: "1.0.0-rc.1" -%}
+{%- assign kit = cmu.kit | default: "1.0.0-rc.4" -%}
 {%- comment -%} The kit's files: cmu.kit_url (a folder holding css/ and js/), or the cmu.kit release on jsDelivr {%- endcomment -%}
 {%- assign kitcdn = "https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@" | append: kit -%}
 {%- if cmu.kit_url -%}{%- assign kitcdn = cmu.kit_url -%}{%- endif -%}
