@@ -190,6 +190,7 @@ column heading above its value.
 | `cmu.parent` | The office your site belongs to, first in the breadcrumbs | None |
 | `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0-rc.6` |
 | `cmu.kit_url` | A folder to load the kit's `css/` and `js/` from instead | None |
+| `cmu.css` | Your site's own stylesheets, loaded after the kit | None |
 | `cmu.preview` | The link preview image | `images/preview.jpg`, if there is one |
 | `cmu.preview_alt` | The preview image's alt text | "Your Site's home page." |
 | `cmu.google_tag` | A Google tag to load on every page | None |

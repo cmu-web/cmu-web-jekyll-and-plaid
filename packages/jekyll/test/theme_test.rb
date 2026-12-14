@@ -75,6 +75,18 @@ class ThemeTest < Minitest::Test
     end
   end
 
+  def test_the_site_s_own_stylesheets_load_after_the_kit
+    site = SITE.merge('_config.yml' => SITE['_config.yml'] + "baseurl: /project\ncmu:\n  css: [/css/site.css, https://example.com/more.css]\n")
+    build(site) do |out|
+      home = File.read(File.join(out, 'index.html'))
+      kit = home.index('/css/cmu-app.css')
+      site_sheet = home.index('<link href="/project/css/site.css" rel="stylesheet">')
+      refute_nil site_sheet, 'a site stylesheet goes under the baseurl'
+      assert_operator site_sheet, :>, kit, 'the site stylesheet comes after the kit'
+      assert_includes home, '<link href="https://example.com/more.css" rel="stylesheet">'
+    end
+  end
+
   def test_a_page_under_another_goes_through_it
     site = SITE.merge(
       'catalog.md' => "# Catalog\n\nSee [Letters](letters.md).\n",
