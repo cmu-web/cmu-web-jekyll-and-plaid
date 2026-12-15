@@ -112,11 +112,14 @@ class ThemeTest < Minitest::Test
   def test_the_parent_s_menu_link_is_its_full_title
     site = SITE.merge(
       'catalog.md' => "---\ntitle: The Whole Catalog\nnav_title: Catalog\n---\n# The Whole Catalog\n",
-      'letters.md' => "---\nnav_parent: catalog.md\n---\n# Letters\n"
+      'letters.md' => "---\nnav_parent: catalog.md\ntitle: Letters to the Editor\nnav_title: Letters\n---\n# Letters to the Editor\n"
     )
     build(site) do |out|
       page = File.read(File.join(out, 'catalog.html'))
       assert_includes page, '<span class="menu-no-wrap">Catalog</span></button>', 'the tab takes nav_title'
+      assert_includes page, '<li><a href="/letters.html">Letters to the Editor</a></li>', 'the dropdown takes the title'
+      assert_includes page, 'aria-current="page">The Whole Catalog</a></span>', 'the side navigation takes the title'
+      assert_includes page, '<span class="link">Letters to the Editor</span>', "the side navigation takes a child's title"
       assert_includes page, '<li><a href="/catalog.html" aria-current="page">The Whole Catalog</a></li>', 'the menu takes the title'
       assert_includes page, '<a aria-current="page">Catalog</a>', 'the breadcrumbs take nav_title'
       letters = File.read(File.join(out, 'letters.html'))

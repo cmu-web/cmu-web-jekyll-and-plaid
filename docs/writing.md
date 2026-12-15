@@ -70,9 +70,9 @@ nav_secondary: true
 ---
 ```
 
-To give a page a shorter label than its title in the header, the side
-navigation and the breadcrumbs, give it `nav_title`. The page's heading and
-browser title keep the title. On the home page, `nav_title` renames Home; a
+To give a page a shorter label than its title on its header tab and in
+the breadcrumbs, give it `nav_title`. Its heading, its browser title, the
+side navigation and the header's dropdowns keep the title. On the home page, `nav_title` renames Home; a
 `README.md` with front matter also takes `permalink: /` to stay the home page:
 
 ```yaml

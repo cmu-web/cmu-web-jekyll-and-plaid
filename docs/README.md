@@ -11,7 +11,7 @@ both match the rest of cmu.edu.
 In your repository's `_config.yml`, name the theme and your site:
 
 ```yaml
-remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.7
+remote_theme: cmu-web/cmu-web-jekyll-and-plaid@1.0.0-rc.8
 title: Your Office or Project
 description: A sentence about the site, for search engines and link previews
 ```

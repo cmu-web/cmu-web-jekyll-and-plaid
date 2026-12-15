@@ -16,7 +16,7 @@
                 {%- assign children = site.html_pages | where: "nav_parent", p.path | where_exp: "c", "c.nav_exclude != true" -%}
                 {%- assign open = false %}{% if p.url == page.url or navparent.url == p.url %}{% assign open = true %}{% endif %}
                 <li>
-                  <span><a class="link-underline-swipe" href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.nav_title | default: p.title }}</a></span>
+                  <span><a class="link-underline-swipe" href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></span>
                   {%- if children.size > 0 %}
                   <button class="Subnav__subtoggle" aria-label="Toggle submenu" aria-expanded="{{ open }}"></button>
                   <div class="Subnav__nested">
@@ -25,7 +25,7 @@
                       {%- assign rest = children | where_exp: "c", "c.nav_order == nil" | sort: "title" -%}
                       {%- assign children = ordered | concat: rest -%}
                       {%- for c in children %}
-                      <li><a class="link-underline-swipe" href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}><span class="link">{{ c.nav_title | default: c.title }}</span></a></li>
+                      <li><a class="link-underline-swipe" href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}><span class="link">{{ c.title }}</span></a></li>
                       {%- endfor %}
                     </ul>
                   </div>
