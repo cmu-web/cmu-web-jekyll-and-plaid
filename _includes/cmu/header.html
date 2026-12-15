@@ -24,8 +24,31 @@
               {%- for p in navpages %}{% unless p.nav_secondary or p.nav_parent %}
               {%- assign current = false %}{% if p.url == page.url %}{% assign current = true %}{% endif %}
               {%- assign trail = current %}{% if navparent and p.url == navparent.url %}{% assign trail = true %}{% endif %}
+              {%- assign label = p.nav_title | default: p.title %}
+              {%- assign children = navpages | where: "nav_parent", p.path | where_exp: "c", "c.nav_secondary != true" %}
               <li class="menu-item{% if trail %} menu-item--active-trail{% endif %}">
-                <a class="Header__mega-link" href="{{ p.url | relative_url }}"{% if current %} aria-current="page"{% endif %}><span class="menu-no-wrap">{{ p.nav_title | default: p.title }}</span></a>
+                {%- if children.size > 0 %}
+                {%- comment %} A page with pages under it (nav_parent) opens a menu: the page itself first, by its full title, then those pages {% endcomment %}
+                {%- assign menuid = p.url | slugify | prepend: "menu-" %}
+                <button class="Header__mega-toggle" aria-expanded="false" aria-controls="{{ menuid }}"><span class="menu-no-wrap">{{ label }}</span></button>
+                <div id="{{ menuid }}" class="Header__mega">
+                  <div class="Header__collapse">
+                    <div class="Header__grid">
+                      <div class="Header__group">
+                        <p class="Header__heading"><span class="menu-no-wrap">{{ label }}</span></p>
+                        <ul>
+                          <li><a href="{{ p.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+                          {%- for c in children %}
+                          <li><a href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}>{{ c.nav_title | default: c.title }}</a></li>
+                          {%- endfor %}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {%- else %}
+                <a class="Header__mega-link" href="{{ p.url | relative_url }}"{% if current %} aria-current="page"{% endif %}><span class="menu-no-wrap">{{ label }}</span></a>
+                {%- endif %}
               </li>
               {%- endunless %}{% endfor %}
             </ul>

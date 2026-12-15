@@ -7,7 +7,7 @@
 <nav class="Breadcrumbs" aria-label="Breadcrumbs">
   {%- if parent.url %}<a href="{{ parent.url }}">{{ parent.title }}</a> / {% endif -%}
   <a href="{{ '/' | relative_url }}">{% if parent.url %}{{ site.title }}{% else %}{{ homelabel }}{% endif %}</a> /
-  {%- if navparent %} <a href="{{ navparent.url | relative_url }}">{{ navparent.title }}</a> /{% endif %}
-  <a aria-current="page">{{ page.title }}</a>
+  {%- if navparent %} <a href="{{ navparent.url | relative_url }}">{{ navparent.nav_title | default: navparent.title }}</a> /{% endif %}
+  <a aria-current="page">{{ page.nav_title | default: page.title }}</a>
 </nav>
 {%- endunless %}

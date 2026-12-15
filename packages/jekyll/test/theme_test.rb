@@ -102,6 +102,28 @@ class ThemeTest < Minitest::Test
                    page, 'the side navigation lists the page under its parent, open'
       assert_match %r{<p><a href="/catalog.html">Catalog</a></p>\s*<ul>\s*<li><a href="/letters.html">Letters</a></li>},
                    page, "the site map lists the page under its parent's column"
+      assert_match %r{<button class="Header__mega-toggle" aria-expanded="false" aria-controls="menu-catalog-html"><span class="menu-no-wrap">Catalog</span></button>\s*<div id="menu-catalog-html" class="Header__mega">},
+                   page, "the parent's item opens a menu"
+      assert_match %r{<ul>\s*<li><a href="/catalog.html">Catalog</a></li>\s*<li><a href="/letters.html" aria-current="page">Letters</a></li>\s*</ul>},
+                   page, 'the menu lists the parent first, then the page, marked'
+    end
+  end
+
+  def test_the_parent_s_menu_link_is_its_full_title
+    site = SITE.merge(
+      'catalog.md' => "---\ntitle: The Whole Catalog\nnav_title: Catalog\n---\n# The Whole Catalog\n",
+      'letters.md' => "---\nnav_parent: catalog.md\n---\n# Letters\n"
+    )
+    build(site) do |out|
+      page = File.read(File.join(out, 'catalog.html'))
+      assert_includes page, '<span class="menu-no-wrap">Catalog</span></button>', 'the tab takes nav_title'
+      assert_includes page, '<li><a href="/catalog.html" aria-current="page">The Whole Catalog</a></li>', 'the menu takes the title'
+      assert_includes page, '<a aria-current="page">Catalog</a>', 'the breadcrumbs take nav_title'
+      letters = File.read(File.join(out, 'letters.html'))
+      assert_match %r{<a href="/catalog.html">Catalog</a> /\s*<a aria-current="page">Letters</a>}, letters,
+                   "the breadcrumbs name the parent by its nav_title"
+      home = File.read(File.join(out, 'index.html'))
+      assert_includes home, '<a class="Header__mega-link" href="/getting-started.html"', 'a page with nothing under it stays a link'
     end
   end
 

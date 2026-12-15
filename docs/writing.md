@@ -70,9 +70,9 @@ nav_secondary: true
 ---
 ```
 
-To give a page a shorter label than its title in the header and the side
-navigation, give it `nav_title`. The page's heading, breadcrumbs and browser
-title keep the title. On the home page, `nav_title` renames Home; a
+To give a page a shorter label than its title in the header, the side
+navigation and the breadcrumbs, give it `nav_title`. The page's heading and
+browser title keep the title. On the home page, `nav_title` renames Home; a
 `README.md` with front matter also takes `permalink: /` to stay the home page:
 
 ```yaml
@@ -85,8 +85,11 @@ nav_title: Heats
 To put a page under another, such as a page that a catalog or an index
 links to, give it `nav_parent` with that page's file name. The side
 navigation lists it under the parent, the breadcrumbs go through the
-parent, and the header marks the parent's item on the page. Add
-`nav_exclude` to leave it out of the side navigation too:
+parent, and the parent's item in the header opens a menu: the parent
+first, by its full title, then the pages under it. Give the parent a
+short `nav_title` for its tab and a longer `title` for the menu (e.g.,
+"Rules" and "Race Rules"). Add `nav_exclude` to leave a page out of the
+side navigation and the menu:
 
 ```yaml
 ---
@@ -349,7 +352,7 @@ differences:
 | `cmu.logo`, `cmu.logo_url` and `cmu.logo_alt` add a unit logo | CMU's logo is the only one in the header |
 | `cmu.menu_open` opens the menu on a wide screen | The header lists every page on a wide screen |
 | `nav_secondary` puts a page in the menu only | It keeps a page out of the header and the footer; the side navigation lists it last |
-| `nav_parent` keeps the parent's tab marked | The side navigation also lists the page under its parent |
+| `nav_parent` keeps the parent's tab marked | The parent's tab opens a menu of its pages, and the side navigation lists the page under its parent |
 | `nav_links` go in the menu, or in the header with `tab: true` | There's no `nav_links`; put other sites in `cmu.footer.links` |
 | The footer links to the site's GitHub repository; `github_link: false` leaves it out | The site links only to what you list; add the repository to `cmu.footer.links` |
 | `cmu.office` names the office in the footer | Use `cmu.footer.office` |
