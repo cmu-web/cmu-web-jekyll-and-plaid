@@ -41,37 +41,46 @@
             </div>
           </div>
         </div>
-        {%- comment %} The site map: a column for each main page, its heading linking to the page and the pages under it (nav_parent) listed below, then a column for the footer's links. Back to top ends the last column {% endcomment %}
-        {%- assign sections = navpages | where_exp: "p", "p.nav_parent == nil" | where_exp: "p", "p.nav_secondary != true" %}
+        {%- comment %} The site map: a column for each main page, its heading linking to the page and the pages under it (nav_parent) listed below, then the pages that name it as footer_parent and the footer's links that name it (under), then a column for the rest of the footer's links. Back to top ends the last column {% endcomment %}
+        {%- assign sections = navpages | where_exp: "p", "p.nav_parent == nil" | where_exp: "p", "p.nav_secondary != true" | where_exp: "p", "p.footer_parent == nil" %}
+        {%- assign none = "" | split: "," %}
+        {%- assign links = footer.links | default: none %}
+        {%- assign loose = links | where_exp: "l", "l.under == nil" %}
         <div class="Footer__nav">
           {%- for s in sections %}
           <div>
             <p><a href="{{ s.url | relative_url }}">{{ s.nav_title | default: s.title }}</a></p>
             {%- assign children = navpages | where: "nav_parent", s.path | where_exp: "p", "p.nav_secondary != true" %}
-            {%- if children.size > 0 %}
+            {%- assign moved = navpages | where: "footer_parent", s.path %}
+            {%- assign children = children | concat: moved %}
+            {%- assign placed = links | where: "under", s.path %}
+            {%- if children.size > 0 or placed.size > 0 %}
             <ul>
               {%- for c in children %}
               <li><a href="{{ c.url | relative_url }}">{{ c.nav_title | default: c.title }}</a></li>
               {%- endfor %}
+              {%- for l in placed %}
+              {% include cmu/footer-link.html link=l %}
+              {%- endfor %}
             </ul>
             {%- endif %}
-            {%- if forloop.last and footer.links == nil %}
+            {%- if forloop.last and loose.size == 0 %}
             <button class="Button Button--alt Footer__back-to-top">Back to top</button>
             {%- endif %}
           </div>
           {%- endfor %}
-          {%- if footer.links %}
+          {%- if loose.size > 0 %}
           <div>
             <p>{{ footer.links_title | default: "Links" }}</p>
             <ul>
-              {%- for l in footer.links %}
-              <li><a{% if l.url contains '://' %} class="external"{% endif %} href="{{ l.url }}">{{ l.title }}</a></li>
+              {%- for l in loose %}
+              {% include cmu/footer-link.html link=l %}
               {%- endfor %}
             </ul>
             <button class="Button Button--alt Footer__back-to-top">Back to top</button>
           </div>
           {%- endif %}
-          {%- if sections.size == 0 and footer.links == nil %}
+          {%- if sections.size == 0 and loose.size == 0 %}
           <div><button class="Button Button--alt Footer__back-to-top">Back to top</button></div>
           {%- endif %}
         </div>

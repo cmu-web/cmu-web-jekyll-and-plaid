@@ -1,0 +1,4 @@
+{%- comment -%}
+  One of cmu.footer.links in the site map: the Web Kilt's mark for another site, and a new tab with new_tab: true
+{%- endcomment -%}
+<li><a{% if include.link.url contains '://' %} class="external"{% endif %} href="{{ include.link.url }}"{% if include.link.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ include.link.title }}</a></li>

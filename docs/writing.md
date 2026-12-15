@@ -158,6 +158,10 @@ cmu:
     links:
       - title: Your Office's Main Site
         url: https://www.cmu.edu/your-office/
+      - title: Register a Team
+        url: https://forms.example.edu/register
+        under: teams.md
+        new_tab: true
 ```
 
 The email becomes a Contact Us link; `email_subject` fills in the subject of
@@ -166,9 +170,16 @@ dates.
 
 The site map has a column for each main page in the header, its heading
 linking to the page, with the pages under it (`nav_parent`) listed below.
-Home stays out. The template lays out four columns; keep to four main
-pages. Your `links` get a column of their own after your pages, under
-`links_title`; a link to another site gets the Web Kilt's mark for one.
+Home stays out. The template lays out four columns; keep to four. The site
+map can differ from the header: to list a page in another page's column
+while it keeps its own tab, give it `footer_parent`, named like
+`nav_parent`.
+
+Your `links` get a column of their own after your pages, under
+`links_title`; a link to another site gets the Web Kilt's mark for one. A
+link with `under` goes in that page's column instead, after its pages: name
+the page's file, as in `nav_parent`. `new_tab: true` opens a link in a new
+tab, such as your site's form on another service.
 
 For no office section at all, so the page ends on its last section and the
 university's footer, set `prefooter: false`. The site map stays.
@@ -191,7 +202,7 @@ column heading above its value.
 | `cmu.utility` | Audience links in the utility bar, over the header | None |
 | `cmu.nav` | The pages in the navigation, in order | Every page with a title |
 | `cmu.parent` | The office your site belongs to, first in the breadcrumbs | None |
-| `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0-rc.6` |
+| `cmu.kit` | The [Web Kilt](https://webkilt.andrew.cmu.edu/1/){: .external} release to load | `1.0.0-rc.7` |
 | `cmu.kit_url` | A folder to load the kit's `css/` and `js/` from instead | None |
 | `cmu.css` | Your site's own stylesheets, loaded after the kit | None |
 | `cmu.preview` | The link preview image | `images/preview.jpg`, if there is one |

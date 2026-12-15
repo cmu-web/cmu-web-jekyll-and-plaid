@@ -41,7 +41,7 @@ class ThemeTest < Minitest::Test
     build(SITE) do |out|
       home = File.read(File.join(out, 'index.html'))
       assert_includes home, 'https://www.cmu.edu/themes/custom/cmu_base/dist/assets/all.css'
-      assert_includes home, 'https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.6/css/cmu-cms.css'
+      assert_includes home, 'https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.7/css/cmu-cms.css'
       assert_includes home, "Andrew Carnegie&#39;s Project"
       assert_includes home, 'href="/getting-started.html"', 'links between Markdown files become page links'
       assert_includes home, '<a class="Header__mega-link" href="/" aria-current="page"><span class="menu-no-wrap">Home</span></a>',
@@ -167,6 +167,37 @@ class ThemeTest < Minitest::Test
                       'a link to another site gets the external mark'
       assert_includes home, '<li><a href="/getting-started.html">Race Rules</a></li>', 'a link on the site does not'
       refute_includes home, 'Header__mega-link" href="https://www.youtube.com/"', 'footer links stay out of the header'
+    end
+  end
+
+  def test_a_footer_link_can_go_under_a_page
+    site = SITE.merge('_config.yml' => SITE['_config.yml'] + <<~YAML)
+      cmu:
+        footer:
+          links:
+            - title: Register a Team
+              url: https://forms.example.edu/register
+              under: getting-started.md
+              new_tab: true
+    YAML
+    build(site) do |out|
+      home = File.read(File.join(out, 'index.html'))
+      assert_match %r{<p><a href="/getting-started.html">Getting Started</a></p>\s*<ul>\s*<li><a class="external" href="https://forms.example.edu/register" target="_blank" rel="noopener">Register a Team</a></li>\s*</ul>},
+                   home, "the link goes in its page's column, in a new tab"
+      refute_includes home, '<p>Links</p>', 'no Links column for links placed under a page'
+      assert_match %r{</ul>\s*<button class="Button Button--alt Footer__back-to-top">Back to top</button>\s*</div>\s*</div>},
+                   home, 'Back to top ends the last page column'
+    end
+  end
+
+  def test_a_page_can_go_under_another_in_the_footer_only
+    site = SITE.merge('rules.md' => "---\nfooter_parent: getting-started.md\n---\n# Rules\n")
+    build(site) do |out|
+      home = File.read(File.join(out, 'index.html'))
+      assert_match %r{<p><a href="/getting-started.html">Getting Started</a></p>\s*<ul>\s*<li><a href="/rules.html">Rules</a></li>},
+                   home, "the page goes in the other page's column"
+      refute_includes home, '<p><a href="/rules.html">', 'the page gets no column of its own'
+      assert_includes home, '<a class="Header__mega-link" href="/rules.html"', 'the page keeps its header tab'
     end
   end
 
