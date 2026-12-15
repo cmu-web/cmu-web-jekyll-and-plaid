@@ -161,8 +161,8 @@ class ThemeTest < Minitest::Test
                    home, 'the site map starts with the pages, without Home'
       assert_match %r{<p>Links</p>\s*<ul>\s*<li><a class="external" href="https://www.youtube.com/">},
                    home, "the footer's links get a column after the pages"
-      assert_match %r{</ul>\s*<button class="Button Button--alt Footer__back-to-top">Back to top</button>\s*</div>\s*</div>},
-                   home, 'Back to top ends the last column'
+      assert_match %r{<div></div>\s*<div><button class="Button Button--alt Footer__back-to-top">Back to top</button></div>\s*</div>},
+                   home, 'with fewer than four columns, Back to top has the fourth to itself'
       assert_includes home, '<li><a class="external" href="https://www.youtube.com/">Buggy on YouTube</a></li>',
                       'a link to another site gets the external mark'
       assert_includes home, '<li><a href="/getting-started.html">Race Rules</a></li>', 'a link on the site does not'
@@ -185,8 +185,8 @@ class ThemeTest < Minitest::Test
       assert_match %r{<p><a href="/getting-started.html">Getting Started</a></p>\s*<ul>\s*<li><a class="external" href="https://forms.example.edu/register" target="_blank" rel="noopener">Register a Team</a></li>\s*</ul>},
                    home, "the link goes in its page's column, in a new tab"
       refute_includes home, '<p>Links</p>', 'no Links column for links placed under a page'
-      assert_match %r{</ul>\s*<button class="Button Button--alt Footer__back-to-top">Back to top</button>\s*</div>\s*</div>},
-                   home, 'Back to top ends the last page column'
+      assert_match %r{</ul>\s*</div>\s*<div></div>\s*<div></div>\s*<div><button class="Button Button--alt Footer__back-to-top">Back to top</button></div>\s*</div>},
+                   home, 'one column, two empty ones, then Back to top in the fourth'
     end
   end
 
@@ -201,14 +201,27 @@ class ThemeTest < Minitest::Test
     end
   end
 
+  def test_back_to_top_ends_a_fourth_column
+    site = SITE.merge(
+      'teams.md' => "# Teams\n",
+      'races.md' => "# Races\n",
+      'rules.md' => "# Rules\n"
+    )
+    build(site) do |out|
+      home = File.read(File.join(out, 'index.html'))
+      assert_match %r{<button class="Button Button--alt Footer__back-to-top">Back to top</button>\s*</div>\s*</div>},
+                   home, 'Back to top ends the fourth column'
+      refute_includes home, '<div></div>', 'no empty columns'
+    end
+  end
+
   def test_the_footer_has_no_subject_or_repository_link_by_default
     build(SITE) do |out|
       home = File.read(File.join(out, 'index.html'))
       refute_includes home, 'mailto:', 'no email, no Contact Us'
       refute_includes home, 'on GitHub', 'the footer links only to what the site lists'
       refute_includes home, 'class="h2"', 'no note, no large line'
-      assert_match %r{<p><a href="/getting-started.html">Getting Started</a></p>\s*<button class="Button Button--alt Footer__back-to-top">},
-                   home, "without links, Back to top ends the last page's column"
+      assert_equal 1, home.scan('Footer__back-to-top').size, 'one Back to top'
       assert_includes home, %(<h3 class="h3">Andrew Carnegie's Project</h3>), 'the office defaults to the title'
     end
   end

@@ -41,11 +41,12 @@
             </div>
           </div>
         </div>
-        {%- comment %} The site map: a column for each main page, its heading linking to the page and the pages under it (nav_parent) listed below, then the pages that name it as footer_parent and the footer's links that name it (under), then a column for the rest of the footer's links. Back to top ends the last column {% endcomment %}
+        {%- comment %} The site map: a column for each main page, its heading linking to the page and the pages under it (nav_parent) listed below, then the pages that name it as footer_parent and the footer's links that name it (under), then a column for the rest of the footer's links. Back to top ends the last column, or with fewer than four columns, has the fourth to itself {% endcomment %}
         {%- assign sections = navpages | where_exp: "p", "p.nav_parent == nil" | where_exp: "p", "p.nav_secondary != true" | where_exp: "p", "p.footer_parent == nil" %}
         {%- assign none = "" | split: "," %}
         {%- assign links = footer.links | default: none %}
         {%- assign loose = links | where_exp: "l", "l.under == nil" %}
+        {%- assign columns = sections.size %}{% if loose.size > 0 %}{% assign columns = columns | plus: 1 %}{% endif %}
         <div class="Footer__nav">
           {%- for s in sections %}
           <div>
@@ -64,7 +65,7 @@
               {%- endfor %}
             </ul>
             {%- endif %}
-            {%- if forloop.last and loose.size == 0 %}
+            {%- if forloop.last and loose.size == 0 and columns >= 4 %}
             <button class="Button Button--alt Footer__back-to-top">Back to top</button>
             {%- endif %}
           </div>
@@ -77,10 +78,15 @@
               {% include cmu/footer-link.html link=l %}
               {%- endfor %}
             </ul>
+            {%- if columns >= 4 %}
             <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+            {%- endif %}
           </div>
           {%- endif %}
-          {%- if sections.size == 0 and loose.size == 0 %}
+          {%- if columns < 4 %}
+          {%- for i in (columns..2) %}
+          <div></div>
+          {%- endfor %}
           <div><button class="Button Button--alt Footer__back-to-top">Back to top</button></div>
           {%- endif %}
         </div>
